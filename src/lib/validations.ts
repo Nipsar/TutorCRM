@@ -29,11 +29,17 @@ export const studentSchema = z.object({
   type: z.enum(["offline", "online"]).default("offline"),
 });
 
+function validInterval(slot: { startTime: string; endTime: string }) {
+  return slot.startTime < slot.endTime;
+}
+
+const intervalError = "Окончание занятия должно быть позже начала";
+
 export const scheduleSchema = z.object({
   dayOfWeek: z.number().int().min(0).max(6),
   startTime: timeStr,
   endTime: timeStr,
-});
+}).refine(validInterval, intervalError);
 
 export const billSchema = z.object({
   studentId: z.number().int().positive(),
@@ -46,9 +52,10 @@ export const billSchema = z.object({
       scheduledDate: dateStr,
       startTime: timeStr,
       endTime: timeStr,
-    })
+    }).refine(validInterval, intervalError)
   ),
-});
+}).refine((bill) => bill.sessions.length === bill.sessionCount,
+  "Количество занятий не совпадает со списком");
 
 export const billUpdateSchema = z.object({
   totalAmount: z.number().positive("Сумма должна быть больше нуля").optional(),
@@ -59,7 +66,7 @@ export const sessionCreateSchema = z.object({
   scheduledDate: dateStr,
   startTime: timeStr,
   endTime: timeStr,
-});
+}).refine(validInterval, intervalError);
 
 export const sessionUpdateSchema = z.object({
   isAttended: z.boolean().optional(),
@@ -73,7 +80,7 @@ export const scheduleUpdateSchema = z.object({
   scheduleId: z.number().int().positive(),
   startTime: timeStr,
   endTime: timeStr,
-});
+}).refine(validInterval, intervalError);
 
 export const scheduleDeleteSchema = z.object({
   scheduleId: z.number().int().positive(),

@@ -83,11 +83,22 @@ describe("scheduleSchema", () => {
 describe("billSchema", () => {
   const valid = {
     studentId: 1,
-    sessionCount: 2,
+    sessionCount: 1,
     totalAmount: 500000,
     startDate: "2026-07-27",
     sessions: [{ scheduledDate: "2026-07-27", startTime: "18:00", endTime: "19:30" }],
   };
+
+  it("rejects a session count mismatch", () => {
+    expect(billSchema.safeParse({ ...valid, sessionCount: 2 }).success).toBe(false);
+  });
+
+  it("rejects reversed and empty intervals", () => {
+    for (const endTime of ["17:59", "18:00"]) {
+      const sessions = [{ ...valid.sessions[0], endTime }];
+      expect(billSchema.safeParse({ ...valid, sessions }).success).toBe(false);
+    }
+  });
 
   it("accepts a well-formed invoice", () => {
     expect(billSchema.safeParse(valid).success).toBe(true);

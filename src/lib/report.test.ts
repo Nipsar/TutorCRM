@@ -50,6 +50,8 @@ describe("computeMonthlyReport", () => {
     // The old code added the full amount to both months, inflating revenue.
     expect(august.total).toBe(0);
     expect(august.totalBillCount).toBe(0);
+    expect(july.students[0].sessionsCount).toBe(1);
+    expect(august.students[0]).toMatchObject({ sessionsCount: 1, total: 0 });
   });
 
   it("splits paid and unpaid totals", () => {

@@ -32,6 +32,9 @@ export async function PUT(
     }
   }
 
+  if ((value.startTime ?? session.startTime) >= (value.endTime ?? session.endTime)) {
+    return jsonError(400, "Окончание занятия должно быть позже начала");
+  }
   await session.update(value);
   return NextResponse.json(session);
 }
