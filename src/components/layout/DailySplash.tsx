@@ -239,7 +239,7 @@ export default function DailySplash() {
                 animation: "fadeInBtn 0.6s ease-out forwards",
               }}
             >
-              Bắt đầu ngày mới 🌸
+              Хорошего дня! 🌸
             </button>
           </div>
         )}

@@ -66,7 +66,7 @@ export function TimePicker({ label, value, onChange, onConfirm, open, onOpenChan
             <button style={arrowBtn} onClick={incHour}>▲</button>
             <div style={numBox}>{pad(h)}</div>
             <button style={arrowBtn} onClick={decHour}>▼</button>
-            <span style={{ fontSize: 11, color: "#A87888", marginTop: 2 }}>giờ</span>
+            <span style={{ fontSize: 11, color: "#A87888", marginTop: 2 }}>ч</span>
           </div>
 
           <span style={{ fontSize: 32, fontWeight: 700, color: "#2C1820", paddingTop: 40, lineHeight: 1 }}>:</span>
@@ -76,7 +76,7 @@ export function TimePicker({ label, value, onChange, onConfirm, open, onOpenChan
             <button style={arrowBtn} onClick={incMin}>▲</button>
             <div style={numBox}>{pad(MINUTES[minIdx])}</div>
             <button style={arrowBtn} onClick={decMin}>▼</button>
-            <span style={{ fontSize: 11, color: "#A87888", marginTop: 2 }}>phút</span>
+            <span style={{ fontSize: 11, color: "#A87888", marginTop: 2 }}>мин</span>
           </div>
         </div>
 
@@ -89,7 +89,7 @@ export function TimePicker({ label, value, onChange, onConfirm, open, onOpenChan
             color: "white", fontWeight: 600, fontSize: 13, cursor: "pointer",
           }}
         >
-          Xác nhận
+          Подтвердить
         </button>
       </PopoverContent>
     </Popover>

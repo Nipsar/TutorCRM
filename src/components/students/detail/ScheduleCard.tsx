@@ -48,7 +48,7 @@ export function ScheduleCard({
           margin: "0 0 20px",
         }}
       >
-        Lịch dạy cố định hàng tuần
+        Еженедельное расписание
       </h2>
 
       {isMobile ? (
@@ -135,7 +135,7 @@ export function ScheduleCard({
                           margin: "0 0 16px",
                         }}
                       >
-                        Thêm lịch — {dayName}
+                        Добавить занятие — {dayName}
                       </p>
                       {isOpen && addPicker && (
                         <>
@@ -149,7 +149,7 @@ export function ScheduleCard({
                             }}
                           >
                             <TimeSpinnerCol
-                              label="Bắt đầu"
+                              label="Начало"
                               time={addPicker.startTime}
                               onChange={(v) =>
                                 setAddPicker((p) =>
@@ -173,7 +173,7 @@ export function ScheduleCard({
                               →
                             </span>
                             <TimeSpinnerCol
-                              label="Kết thúc"
+                              label="Конец"
                               time={addPicker.endTime}
                               onChange={(v) =>
                                 setAddPicker((p) =>
@@ -203,7 +203,7 @@ export function ScheduleCard({
                               fontSize: 13,
                             }}
                           >
-                            Xác nhận
+                            Подтвердить
                           </button>
                         </>
                       )}
@@ -289,7 +289,7 @@ export function ScheduleCard({
                             margin: "0 0 16px",
                           }}
                         >
-                          Sửa lịch — {dayName}
+                          Изменить занятие — {dayName}
                         </p>
                         {editPicker?.id === s.id && (
                           <>
@@ -303,7 +303,7 @@ export function ScheduleCard({
                               }}
                             >
                               <TimeSpinnerCol
-                                label="Bắt đầu"
+                                label="Начало"
                                 time={editPicker.startTime}
                                 onChange={(v) =>
                                   setEditPicker((p) =>
@@ -321,7 +321,7 @@ export function ScheduleCard({
                                 →
                               </span>
                               <TimeSpinnerCol
-                                label="Kết thúc"
+                                label="Конец"
                                 time={editPicker.endTime}
                                 onChange={(v) =>
                                   setEditPicker((p) =>
@@ -351,7 +351,7 @@ export function ScheduleCard({
                                 fontSize: 13,
                               }}
                             >
-                              Lưu
+                              Сохранить
                             </button>
                           </>
                         )}
@@ -435,7 +435,7 @@ export function ScheduleCard({
                     }}
                   >
                     <div style={{ fontSize: 10, color: "#6B7280" }}>
-                      Bắt đầu
+                      Начало
                     </div>
                     <div
                       style={{
@@ -449,7 +449,7 @@ export function ScheduleCard({
                     <div
                       style={{ fontSize: 10, color: "#6B7280", marginTop: 4 }}
                     >
-                      Kết thúc
+                      Конец
                     </div>
                     <div style={{ fontSize: 13, color: "#4B5563" }}>
                       {s.endTime}
@@ -513,7 +513,7 @@ export function ScheduleCard({
                               margin: "0 0 16px",
                             }}
                           >
-                            Sửa lịch — {dayName}
+                            Изменить занятие — {dayName}
                           </p>
                           {editPicker?.id === s.id && (
                             <>
@@ -527,7 +527,7 @@ export function ScheduleCard({
                                 }}
                               >
                                 <TimeSpinnerCol
-                                  label="Bắt đầu"
+                                  label="Начало"
                                   time={editPicker.startTime}
                                   onChange={(v) =>
                                     setEditPicker((p) =>
@@ -545,7 +545,7 @@ export function ScheduleCard({
                                   →
                                 </span>
                                 <TimeSpinnerCol
-                                  label="Kết thúc"
+                                  label="Конец"
                                   time={editPicker.endTime}
                                   onChange={(v) =>
                                     setEditPicker((p) =>
@@ -575,7 +575,7 @@ export function ScheduleCard({
                                   fontSize: 13,
                                 }}
                               >
-                                Lưu
+                                Сохранить
                               </button>
                             </>
                           )}
@@ -655,7 +655,7 @@ export function ScheduleCard({
                         margin: "0 0 16px",
                       }}
                     >
-                      Thêm lịch — {dayName}
+                      Добавить занятие — {dayName}
                     </p>
                     {isOpen && addPicker && (
                       <>
@@ -669,7 +669,7 @@ export function ScheduleCard({
                           }}
                         >
                           <TimeSpinnerCol
-                            label="Bắt đầu"
+                            label="Начало"
                             time={addPicker.startTime}
                             onChange={(v) =>
                               setAddPicker((p) =>
@@ -693,7 +693,7 @@ export function ScheduleCard({
                             →
                           </span>
                           <TimeSpinnerCol
-                            label="Kết thúc"
+                            label="Конец"
                             time={addPicker.endTime}
                             onChange={(v) =>
                               setAddPicker((p) =>
@@ -723,7 +723,7 @@ export function ScheduleCard({
                             fontSize: 13,
                           }}
                         >
-                          Xác nhận
+                          Подтвердить
                         </button>
                       </>
                     )}

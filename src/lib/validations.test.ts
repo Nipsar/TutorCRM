@@ -59,7 +59,7 @@ describe("sessionUpdateSchema", () => {
       { isAttended: true },
       { scheduledDate: "2026-07-27" },
       { startTime: "18:00", endTime: "19:30" },
-      { notes: "ghi chú" },
+      { notes: "заметка" },
       { notes: null },
     ]) {
       expect(sessionUpdateSchema.safeParse(body).success).toBe(true);

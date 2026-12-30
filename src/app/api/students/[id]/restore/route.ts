@@ -11,7 +11,7 @@ export async function POST(_: NextRequest, { params }: { params: Promise<{ id: s
 
   // Ownership is enforced by the helper; includeDeleted lets it find the soft-deleted row.
   const student = await findOwnedStudent(user.id, id, { includeDeleted: true });
-  if (!student) return jsonError(404, "Không tìm thấy học sinh");
+  if (!student) return jsonError(404, "Ученик не найден");
 
   if (student.deletedAt) await student.update({ deletedAt: null });
   return NextResponse.json({ ok: true });

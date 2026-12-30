@@ -10,5 +10,5 @@ export async function POST(_: NextRequest) {
   if (response) return response;
 
   await runRemindersForUser(user!.id);
-  return NextResponse.json({ ok: true, message: "Đã chạy nhắc nhở thủ công" });
+  return NextResponse.json({ ok: true, message: "Проверка напоминаний запущена" });
 }

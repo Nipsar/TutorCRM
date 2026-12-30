@@ -11,8 +11,8 @@ export async function POST(_: NextRequest, { params }: { params: Promise<{ id: s
 
   // findOwnedBill filters deletedAt: a soft-deleted invoice must not be payable.
   const bill = await findOwnedBill(user.id, id);
-  if (!bill) return jsonError(404, "Không tìm thấy hóa đơn");
-  if (bill.status === "paid") return jsonError(400, "Hóa đơn đã được thanh toán");
+  if (!bill) return jsonError(404, "Счёт не найден");
+  if (bill.status === "paid") return jsonError(400, "Счёт уже оплачен");
 
   await bill.update({ status: "paid", paidAt: new Date() });
   return NextResponse.json(bill);

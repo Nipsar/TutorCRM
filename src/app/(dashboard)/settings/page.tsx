@@ -3,7 +3,7 @@ import { auth } from "../../../../auth";
 import { redirect } from "next/navigation";
 import { User } from "@/lib/db/index";
 
-export const metadata: Metadata = { title: "Cài đặt | MyClass" };
+export const metadata: Metadata = { title: "Настройки | MyClass" };
 import SettingsClient from "@/components/settings/SettingsClient";
 
 export const dynamic = "force-dynamic";

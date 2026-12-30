@@ -34,16 +34,16 @@ export default function AddStudentDialog({ open, onOpenChange, onCreated }: Prop
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    if (!form.name.trim()) { toast.error("Tên học sinh không được trống"); return; }
+    if (!form.name.trim()) { toast.error("Введите имя ученика"); return; }
     createStudent(
       { ...form, birthday: "", notes: "", parentName: "", parentPhone: "" },
       {
         onSuccess: (student) => {
-          toast.success("Đã thêm học sinh");
+          toast.success("Ученик добавлен");
           onCreated();
           router.push(`/students/${student.id}`);
         },
-        onError: () => toast.error("Thêm học sinh thất bại"),
+        onError: () => toast.error("Не удалось добавить ученика"),
       }
     );
   }
@@ -54,19 +54,19 @@ export default function AddStudentDialog({ open, onOpenChange, onCreated }: Prop
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Thêm học sinh mới</DialogTitle>
+          <DialogTitle>Новый ученик</DialogTitle>
         </DialogHeader>
 
         <form onSubmit={submit} style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
           {/* Name */}
           <div>
             <label style={labelStyle}>
-              Họ và tên <span style={{ color: "#dc2626" }}>*</span>
+              Имя и фамилия <span style={{ color: "#dc2626" }}>*</span>
             </label>
             <input
               style={inputStyle}
               type="text"
-              placeholder="Nguyễn Văn A"
+              placeholder="Иван Иванов"
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
               onFocus={(e) => { e.target.style.borderColor = "#E8788A"; e.target.style.boxShadow = "0 0 0 3px rgba(232,120,138,0.20)"; }}
@@ -76,7 +76,7 @@ export default function AddStudentDialog({ open, onOpenChange, onCreated }: Prop
 
           {/* Subject toggle */}
           <div>
-            <label style={{ ...labelStyle, marginBottom: "8px" }}>Môn học</label>
+            <label style={{ ...labelStyle, marginBottom: "8px" }}>Предмет</label>
             <div style={{ display: "flex", gap: "8px" }}>
               <button
                 type="button"
@@ -88,7 +88,7 @@ export default function AddStudentDialog({ open, onOpenChange, onCreated }: Prop
                     : { background: "#FFF8FA", color: "#A87888", border: "1px solid #F4D8DE", fontWeight: 400 })
                 }}
               >
-                Tiếng Anh
+                Английский
               </button>
               <button
                 type="button"
@@ -100,14 +100,14 @@ export default function AddStudentDialog({ open, onOpenChange, onCreated }: Prop
                     : { background: "#FFF8FA", color: "#A87888", border: "1px solid #F4D8DE", fontWeight: 400 })
                 }}
               >
-                Tiếng Trung
+                Китайский
               </button>
             </div>
           </div>
 
           {/* Type toggle */}
           <div>
-            <label style={{ ...labelStyle, marginBottom: "8px" }}>Hình thức học</label>
+            <label style={{ ...labelStyle, marginBottom: "8px" }}>Формат занятий</label>
             <div style={{ display: "flex", gap: "8px" }}>
               {(["offline", "online"] as const).map((t) => (
                 <button
@@ -121,7 +121,7 @@ export default function AddStudentDialog({ open, onOpenChange, onCreated }: Prop
                       : { background: "#FFF8FA", color: "#A87888", border: "1px solid #F4D8DE", fontWeight: 400 })
                   }}
                 >
-                  {t === "offline" ? "Offline" : "Online"}
+                  {t === "offline" ? "Очно" : "Онлайн"}
                 </button>
               ))}
             </div>
@@ -129,7 +129,7 @@ export default function AddStudentDialog({ open, onOpenChange, onCreated }: Prop
 
           {/* Phone */}
           <div>
-            <label style={labelStyle}>Số điện thoại</label>
+            <label style={labelStyle}>Телефон</label>
             <input
               style={inputStyle}
               type="text"
@@ -143,11 +143,11 @@ export default function AddStudentDialog({ open, onOpenChange, onCreated }: Prop
 
           {/* Address */}
           <div>
-            <label style={labelStyle}>Địa chỉ</label>
+            <label style={labelStyle}>Адрес</label>
             <input
               style={inputStyle}
               type="text"
-              placeholder="123 Đường ABC, Quận X..."
+              placeholder="Улица, дом, квартира"
               value={form.address}
               onChange={(e) => setForm({ ...form, address: e.target.value })}
               onFocus={(e) => { e.target.style.borderColor = "#E8788A"; e.target.style.boxShadow = "0 0 0 3px rgba(232,120,138,0.20)"; }}
@@ -162,14 +162,14 @@ export default function AddStudentDialog({ open, onOpenChange, onCreated }: Prop
               onClick={() => onOpenChange(false)}
               style={{ flex: 1, background: "#FFF8FA", color: "#6B4858", border: "1px solid #F4D8DE", borderRadius: "8px", padding: "10px 0", fontSize: "13px", fontWeight: 500, cursor: "pointer" }}
             >
-              Hủy
+              Отмена
             </button>
             <button
               type="submit"
               disabled={saving}
               style={{ flex: 2, background: "linear-gradient(135deg,#E8788A,#F0A0B0)", color: "white", border: "none", borderRadius: "10px", padding: "10px 0", fontSize: "13px", fontWeight: 600, cursor: saving ? "not-allowed" : "pointer", opacity: saving ? 0.7 : 1 }}
             >
-              {saving ? "Đang lưu..." : "Thêm học sinh"}
+              {saving ? "Сохранение…" : "Добавить ученика"}
             </button>
           </div>
         </form>

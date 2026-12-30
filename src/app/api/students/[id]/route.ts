@@ -28,7 +28,7 @@ export async function GET(_: NextRequest, { params }: { params: Promise<{ id: st
     // include is `separate: true`, so it has to be declared at the top level.
     order: [[{ model: Bill, as: "bills" }, "createdAt", "DESC"]],
   });
-  if (!student) return jsonError(404, "Không tìm thấy học sinh");
+  if (!student) return jsonError(404, "Ученик не найден");
   return NextResponse.json(student);
 }
 
@@ -38,7 +38,7 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
   const { id } = await params;
 
   const student = await findOwnedStudent(user.id, id);
-  if (!student) return jsonError(404, "Không tìm thấy học sinh");
+  if (!student) return jsonError(404, "Ученик не найден");
 
   const { value, response: badBody } = await parseBody(req, studentSchema);
   if (badBody) return badBody;
@@ -53,7 +53,7 @@ export async function DELETE(_: NextRequest, { params }: { params: Promise<{ id:
   const { id } = await params;
 
   const student = await findOwnedStudent(user.id, id);
-  if (!student) return jsonError(404, "Không tìm thấy học sinh");
+  if (!student) return jsonError(404, "Ученик не найден");
 
   // Soft delete. Existing bills/sessions are kept and stay in reports. This used to hard-destroy every invoice (including already
   // soft-deleted ones) and every session in a loop with no transaction, which

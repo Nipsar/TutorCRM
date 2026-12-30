@@ -68,11 +68,11 @@ export function ReportStudentsChart({
 
   return (
     <div style={chartCardStyle}>
-      <h3 style={chartTitleStyle}>Top học sinh theo tổng hóa đơn</h3>
+      <h3 style={chartTitleStyle}>Ученики по сумме счетов</h3>
       <Chart
         definition={definition}
         height={height}
-        ariaLabel="Biểu đồ tổng hóa đơn theo học sinh"
+        ariaLabel="Суммы счетов по ученикам"
       />
     </div>
   );

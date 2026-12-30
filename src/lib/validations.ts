@@ -3,18 +3,18 @@ import { z } from "zod";
 /** A real calendar date, not just the YYYY-MM-DD shape: "2026-13-45" is rejected. */
 export const dateStr = z
   .string()
-  .regex(/^\d{4}-\d{2}-\d{2}$/, "Định dạng YYYY-MM-DD")
+  .regex(/^\d{4}-\d{2}-\d{2}$/, "Формат даты ГГГГ-ММ-ДД")
   .refine((v) => {
     const [y, m, d] = v.split("-").map(Number);
     const dt = new Date(Date.UTC(y, m - 1, d));
     return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
-  }, "Ngày không hợp lệ");
+  }, "Некорректная дата");
 
 /** A real clock time: the plain \d{2}:\d{2} shape would accept "25:99". */
-export const timeStr = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, "Định dạng HH:mm (00:00–23:59)");
+export const timeStr = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, "Формат времени ЧЧ:ММ (00:00–23:59)");
 
 export const studentSchema = z.object({
-  name: z.string().min(1, "Tên học sinh không được trống"),
+  name: z.string().min(1, "Введите имя ученика"),
   phone: z.string().optional(),
   birthday: z.preprocess(
     (val) => (!val || val === "Invalid date" ? null : val),
@@ -37,8 +37,8 @@ export const scheduleSchema = z.object({
 
 export const billSchema = z.object({
   studentId: z.number().int().positive(),
-  sessionCount: z.number().int().positive("Số buổi phải lớn hơn 0"),
-  totalAmount: z.number().positive("Số tiền phải lớn hơn 0"),
+  sessionCount: z.number().int().positive("Количество занятий должно быть больше нуля"),
+  totalAmount: z.number().positive("Сумма должна быть больше нуля"),
   startDate: dateStr,
   notes: z.string().optional(),
   sessions: z.array(
@@ -51,7 +51,7 @@ export const billSchema = z.object({
 });
 
 export const billUpdateSchema = z.object({
-  totalAmount: z.number().positive("Số tiền phải lớn hơn 0").optional(),
+  totalAmount: z.number().positive("Сумма должна быть больше нуля").optional(),
   notes: z.string().nullable().optional(),
 });
 
@@ -82,7 +82,7 @@ export const scheduleDeleteSchema = z.object({
 /** Shape of a browser PushSubscription. The endpoint is later called server-side
  *  by web-push, so it must be a real HTTPS push-service URL, not arbitrary JSON. */
 export const pushSubscriptionSchema = z.object({
-  endpoint: z.string().url("Endpoint không hợp lệ").startsWith("https://", "Endpoint phải dùng HTTPS"),
+  endpoint: z.string().url("Некорректный адрес подписки").startsWith("https://", "Для подписки требуется HTTPS"),
   expirationTime: z.number().nullable().optional(),
   keys: z.object({
     p256dh: z.string().min(1),
@@ -91,7 +91,7 @@ export const pushSubscriptionSchema = z.object({
 });
 
 export const profileSchema = z.object({
-  name: z.string().min(1, "Tên không được để trống").max(120),
+  name: z.string().min(1, "Введите имя").max(120),
 });
 
 export const notificationSettingsSchema = z.object({

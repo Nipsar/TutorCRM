@@ -14,7 +14,7 @@ export async function POST(req: NextRequest) {
   if (badBody) return badBody;
 
   const student = await findOwnedStudent(user.id, value.studentId);
-  if (!student) return jsonError(404, "Không tìm thấy học sinh");
+  if (!student) return jsonError(404, "Ученик не найден");
 
   const t = await sequelize.transaction();
   try {

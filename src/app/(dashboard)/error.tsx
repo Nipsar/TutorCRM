@@ -17,10 +17,10 @@ export default function DashboardError({
     <div className="flex h-full flex-col items-center justify-center gap-4 p-8 text-center">
       <div style={{ fontSize: 40 }}>😿</div>
       <h2 style={{ fontSize: 18, fontWeight: 600, color: "#2C1820", margin: 0 }}>
-        Có lỗi xảy ra
+        Произошла ошибка
       </h2>
       <p style={{ fontSize: 14, color: "#A87888", margin: 0, maxWidth: 380 }}>
-        Không tải được nội dung trang này. Bạn thử lại xem sao nhé.
+        Не удалось загрузить страницу. Попробуйте ещё раз.
       </p>
       <button
         onClick={reset}
@@ -35,7 +35,7 @@ export default function DashboardError({
           cursor: "pointer",
         }}
       >
-        Thử lại
+        Повторить
       </button>
     </div>
   );

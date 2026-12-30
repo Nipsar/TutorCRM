@@ -149,7 +149,7 @@ export function TimeSpinnerCol({
             ▼
           </button>
           <span style={{ fontSize: 10, color: "#A87888", marginTop: 2 }}>
-            giờ
+            ч
           </span>
         </div>
         <span
@@ -219,7 +219,7 @@ export function TimeSpinnerCol({
             ▼
           </button>
           <span style={{ fontSize: 10, color: "#A87888", marginTop: 2 }}>
-            phút
+            мин
           </span>
         </div>
       </div>

@@ -24,7 +24,7 @@ export function jsonError(status: number, error: unknown): NextResponse {
   } else if (error instanceof ZodError) {
     message = error.issues.map((i) => (i.path.length ? `${i.path.join(".")}: ${i.message}` : i.message)).join("; ");
   } else {
-    message = "Có lỗi xảy ra";
+    message = "Произошла ошибка";
   }
   return NextResponse.json({ error: message }, { status });
 }
@@ -34,7 +34,7 @@ export async function requireUser(): Promise<
 > {
   const session = await auth();
   if (!session?.user?.id) {
-    return { user: null, response: jsonError(401, "Unauthorized") };
+    return { user: null, response: jsonError(401, "Войдите в систему") };
   }
   return { user: session.user as SessionUser, response: null };
 }
@@ -50,7 +50,7 @@ export async function parseBody<S extends ZodTypeAny>(
   try {
     raw = await req.json();
   } catch {
-    return { value: null, response: jsonError(400, "Dữ liệu gửi lên không hợp lệ") };
+    return { value: null, response: jsonError(400, "Проверьте введённые данные") };
   }
   const parsed = schema.safeParse(raw);
   if (!parsed.success) return { value: null, response: jsonError(400, parsed.error) };

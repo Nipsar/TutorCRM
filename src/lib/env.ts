@@ -18,5 +18,5 @@ export function assertEnv(): void {
   if (parsed.success) return;
 
   const missing = parsed.error.issues.map((i) => `  - ${i.path.join(".")}: ${i.message}`).join("\n");
-  throw new Error(`Thiếu biến môi trường bắt buộc:\n${missing}`);
+  throw new Error(`Не заданы обязательные переменные окружения:\n${missing}`);
 }

@@ -122,7 +122,7 @@ function MobileLoading() {
 
         <div className="mt-4 flex items-center justify-center gap-2 text-[11px] font-medium text-[#A87888]">
           <span className="h-2 w-2 rounded-full bg-[#E8788A] animate-pulse" />
-          <span>Đang tải dữ liệu của bạn</span>
+          <span>Загружаем ваши данные</span>
         </div>
       </div>
 

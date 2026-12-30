@@ -64,20 +64,20 @@ export default function StudentsClient() {
   function confirmDelete() {
     if (!toDelete) return;
     deleteStudent(toDelete.id, {
-      onSuccess: () => toast.success("Đã xoá học sinh"),
-      onError: (err) => toast.error(err instanceof Error ? err.message : "Xoá học sinh thất bại"),
+      onSuccess: () => toast.success("Ученик в архиве"),
+      onError: (err) => toast.error(err instanceof Error ? err.message : "Не удалось перенести ученика в архив"),
       onSettled: () => setToDelete(null),
     });
   }
 
   function restore(id: number) {
     restoreStudent(id, {
-      onSuccess: () => toast.success("Đã khôi phục học sinh"),
-      onError: (err) => toast.error(err instanceof Error ? err.message : "Khôi phục thất bại"),
+      onSuccess: () => toast.success("Ученик восстановлен"),
+      onError: (err) => toast.error(err instanceof Error ? err.message : "Не удалось восстановить"),
     });
   }
 
-  const emptyText = showDeleted ? "Không có học sinh nào đã xoá" : "Chưa có học sinh nào";
+  const emptyText = showDeleted ? "Архив пуст" : "Учеников пока нет";
   const iconBtn = (color: string, bg: string, border: string): React.CSSProperties => ({
     width: 30, height: 30, borderRadius: "50%", background: bg, border: `1px solid ${border}`,
     cursor: "pointer", display: "inline-flex", alignItems: "center", justifyContent: "center", flexShrink: 0, color,
@@ -92,7 +92,7 @@ export default function StudentsClient() {
       {/* Sticky header */}
       <div style={getHdrStyle(isMobile)}>
         <div style={{ width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-          <h1 style={{ fontSize: "20px", fontWeight: 600, color: "#2C1820", letterSpacing: "-0.4px", margin: 0 }}>Học sinh</h1>
+          <h1 style={{ fontSize: "20px", fontWeight: 600, color: "#2C1820", letterSpacing: "-0.4px", margin: 0 }}>Ученик</h1>
           <button
             onClick={() => setShowAdd(true)}
             style={{
@@ -105,7 +105,7 @@ export default function StudentsClient() {
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
               <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
             </svg>
-            Thêm học sinh
+            Добавить ученика
           </button>
         </div>
       </div>
@@ -114,7 +114,7 @@ export default function StudentsClient() {
       <div style={{ padding: isMobile ? "16px 16px" : "24px 32px" }}>
         {/* Active / deleted toggle */}
         <div style={{ display: "flex", gap: "8px", marginBottom: "14px" }}>
-          {([[false, "Đang học"], [true, "Đã xoá"]] as const).map(([val, label]) => (
+          {([[false, "Активные"], [true, "Архив"]] as const).map(([val, label]) => (
             <button
               key={label}
               onClick={() => setShowDeleted(val)}
@@ -138,7 +138,7 @@ export default function StudentsClient() {
             </svg>
             <input
               type="text"
-              placeholder="Tìm theo tên, số điện thoại..."
+              placeholder="Поиск по имени или телефону…"
               value={inputValue}
               onChange={(e) => onSearch(e.target.value)}
               style={{ width: "100%", background: "#FFF8FA", border: "1px solid #F4D8DE", borderRadius: "12px", padding: "9px 12px 9px 34px", fontSize: "14px", color: "#2C1820", outline: "none", fontFamily: "inherit" }}
@@ -152,9 +152,9 @@ export default function StudentsClient() {
         {isMobile ? (
           <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
             {loading ? (
-              <div style={{ padding: "32px", textAlign: "center", fontSize: "13px", color: "#A87888" }}>Đang tải...</div>
+              <div style={{ padding: "32px", textAlign: "center", fontSize: "13px", color: "#A87888" }}>Загрузка…</div>
             ) : isError ? (
-              <QueryErrorState message="Không tải được danh sách học sinh" onRetry={() => refetch()} compact />
+              <QueryErrorState message="Не удалось загрузить учеников" onRetry={() => refetch()} compact />
             ) : !students.length ? (
               <div style={{ padding: "32px", textAlign: "center", fontSize: "13px", color: "#A87888" }}>{emptyText}</div>
             ) : students.map((s) => (
@@ -182,14 +182,14 @@ export default function StudentsClient() {
                 {/* Bill count + chevron */}
                 <div style={{ display: "flex", alignItems: "center", gap: "8px", flexShrink: 0 }}>
                   {(s.bills?.length ?? 0) > 0 && (
-                    <span style={{ fontSize: "12px", color: "#A87888" }}>{s.bills?.length} hóa đơn</span>
+                    <span style={{ fontSize: "12px", color: "#A87888" }}>{s.bills?.length} сч.</span>
                   )}
                   {showDeleted ? (
-                    <button aria-label="Khôi phục" title="Khôi phục" disabled={restoring}
+                    <button aria-label="Восстановить" title="Восстановить" disabled={restoring}
                       onClick={(e) => { e.stopPropagation(); restore(s.id); }}
                       style={iconBtn("#1a8a3c", "#F0FDF4", "#BBF7D0")}><RotateCcw size={14} /></button>
                   ) : (
-                    <button aria-label="Xoá học sinh" title="Xoá học sinh"
+                    <button aria-label="В архив" title="В архив"
                       onClick={(e) => { e.stopPropagation(); setToDelete(s); }}
                       style={iconBtn("#E11D48", "#FFF1F2", "#FECDD3")}><Trash2 size={14} /></button>
                   )}
@@ -202,16 +202,16 @@ export default function StudentsClient() {
             <table style={{ width: "100%", borderCollapse: "collapse" }}>
               <thead>
                 <tr style={{ background: "#FFF8FA" }}>
-                  {["Tên học sinh", "Môn học", "SĐT", "Số hóa đơn", "Thao tác"].map((h) => (
+                  {["Имя ученика", "Предмет", "Телефон", "Счетов", "Действия"].map((h) => (
                     <th key={h} style={{ padding: "10px 16px", textAlign: "left", fontSize: "11px", fontWeight: 500, color: "#A87888", textTransform: "uppercase", letterSpacing: "0.5px" }}>{h}</th>
                   ))}
                 </tr>
               </thead>
               <tbody>
                 {loading ? (
-                  <tr><td colSpan={5} style={{ padding: "32px", textAlign: "center", fontSize: "13px", color: "#A87888" }}>Đang tải...</td></tr>
+                  <tr><td colSpan={5} style={{ padding: "32px", textAlign: "center", fontSize: "13px", color: "#A87888" }}>Загрузка…</td></tr>
                 ) : isError ? (
-                  <tr><td colSpan={5}><QueryErrorState message="Không tải được danh sách học sinh" onRetry={() => refetch()} compact /></td></tr>
+                  <tr><td colSpan={5}><QueryErrorState message="Не удалось загрузить учеников" onRetry={() => refetch()} compact /></td></tr>
                 ) : !students.length ? (
                   <tr><td colSpan={5} style={{ padding: "32px", textAlign: "center", fontSize: "13px", color: "#A87888" }}>{emptyText}</td></tr>
                 ) : students.map((s) => (
@@ -232,23 +232,23 @@ export default function StudentsClient() {
                     </td>
                     <td style={{ padding: "13px 16px" }}><SubjectBadge subject={s.subject} /></td>
                     <td style={{ padding: "13px 16px", fontSize: "13px", color: "#6B4858", fontFamily: "monospace" }}>{s.phone ?? "—"}</td>
-                    <td style={{ padding: "13px 16px", fontSize: "14px", color: "#6B4858" }}>{s.bills?.length ?? 0} hóa đơn</td>
+                    <td style={{ padding: "13px 16px", fontSize: "14px", color: "#6B4858" }}>{s.bills?.length ?? 0} сч.</td>
                     <td style={{ padding: "13px 16px" }}>
                       <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
                         <button
                           onClick={(e) => { e.stopPropagation(); router.push(`/students/${s.id}`); }}
                           style={{ fontSize: "13px", color: "#E8788A", background: "none", border: "none", cursor: "pointer", fontWeight: 500, padding: 0 }}
                         >
-                          Xem chi tiết →
+                          Подробнее →
                         </button>
                         {showDeleted ? (
-                          <button aria-label="Khôi phục" title="Khôi phục" disabled={restoring}
+                          <button aria-label="Восстановить" title="Восстановить" disabled={restoring}
                             onClick={(e) => { e.stopPropagation(); restore(s.id); }}
                             style={{ ...iconBtn("#1a8a3c", "#F0FDF4", "#BBF7D0"), width: "auto", borderRadius: 9999, padding: "0 10px", gap: 4, fontSize: 12 }}>
-                            <RotateCcw size={13} /> Khôi phục
+                            <RotateCcw size={13} /> Восстановить
                           </button>
                         ) : (
-                          <button aria-label="Xoá học sinh" title="Xoá học sinh"
+                          <button aria-label="В архив" title="В архив"
                             onClick={(e) => { e.stopPropagation(); setToDelete(s); }}
                             style={iconBtn("#E11D48", "#FFF1F2", "#FECDD3")}><Trash2 size={14} /></button>
                         )}
@@ -265,20 +265,20 @@ export default function StudentsClient() {
       <AlertDialog open={toDelete !== null} onOpenChange={(o) => { if (!o) setToDelete(null); }}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Xoá học sinh {toDelete?.name}?</AlertDialogTitle>
+            <AlertDialogTitle>В архив {toDelete?.name}?</AlertDialogTitle>
             <AlertDialogDescription>
-              Học sinh sẽ được ẩn khỏi danh sách, lịch dạy và nhắc lịch. Các hóa đơn đã có vẫn được giữ lại
-              trong báo cáo và lịch sử. Bạn có thể khôi phục lại ở tab &quot;Đã xoá&quot;.
+              Ученик исчезнет из списка, календаря и напоминаний. Счета сохранятся
+              в отчётах и истории. Восстановить ученика можно на вкладке «Архив».
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Huỷ</AlertDialogCancel>
+            <AlertDialogCancel>Отмена</AlertDialogCancel>
             <AlertDialogAction
               onClick={confirmDelete}
               disabled={deleting}
               style={{ background: "#E11D48", color: "white" }}
             >
-              Xoá
+              Удалить
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

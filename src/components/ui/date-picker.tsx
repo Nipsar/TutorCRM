@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
-const VN_DAYS = ["CN", "T2", "T3", "T4", "T5", "T6", "T7"];
+const VN_DAYS = ["Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"];
 
 interface DatePickerProps {
   value: string; // YYYY-MM-DD or ""
@@ -23,7 +23,7 @@ function todayStr(): string {
   return toDateStr(t.getFullYear(), t.getMonth(), t.getDate());
 }
 
-export function DatePicker({ value, onChange, placeholder = "Chọn ngày", style, trigger }: DatePickerProps) {
+export function DatePicker({ value, onChange, placeholder = "Выберите дату", style, trigger }: DatePickerProps) {
   const [open, setOpen] = useState(false);
 
   const parsed = value ? new Date(value + "T00:00:00") : null;
@@ -80,7 +80,7 @@ export function DatePicker({ value, onChange, placeholder = "Chọn ngày", styl
   const today = todayStr();
 
   const displayValue = parsed
-    ? `${String(parsed.getDate()).padStart(2, "0")}-${String(parsed.getMonth() + 1).padStart(2, "0")}-${parsed.getFullYear()}`
+    ? `${String(parsed.getDate()).padStart(2, "0")}.${String(parsed.getMonth() + 1).padStart(2, "0")}.${parsed.getFullYear()}`
     : "";
 
   return (
@@ -121,7 +121,7 @@ export function DatePicker({ value, onChange, placeholder = "Chọn ngày", styl
             <ChevronLeft size={16} color="#6B7280" />
           </button>
           <span style={{ fontWeight: 700, fontSize: 15, color: "#2C1820" }}>
-            Tháng {viewMonth + 1} {viewYear}
+            {new Date(viewYear, viewMonth, 1).toLocaleDateString("ru-RU", { month: "long", year: "numeric" })}
           </span>
           <button
             onClick={nextMonth}

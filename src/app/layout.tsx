@@ -7,14 +7,14 @@ import { ServiceWorkerRegistrar } from "@/components/providers/ServiceWorkerRegi
 import { VersionWatcher } from "@/components/providers/VersionWatcher";
 import { getBuildId } from "@/lib/build-id";
 
-const inter = Inter({ subsets: ["latin"] });
+const inter = Inter({ subsets: ["latin", "cyrillic"] });
 
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
 
 export const metadata: Metadata = {
   metadataBase: new URL(APP_URL),
-  title: "MyClass - Quản lý dạy học",
-  description: "Quản lý lớp học dễ dàng. Mọi thứ trong tầm tay!",
+  title: "MyClass — кабинет репетитора",
+  description: "Управляйте расписанием, учениками и оплатами в одном месте.",
   manifest: "/manifest.json",
   appleWebApp: {
     capable: true,
@@ -28,15 +28,15 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: APP_URL,
-    title: "MyClass - Quản lý dạy học",
-    description: "Quản lý lớp học dễ dàng. Mọi thứ trong tầm tay!",
+    title: "MyClass — кабинет репетитора",
+    description: "Управляйте расписанием, учениками и оплатами в одном месте.",
     siteName: "MyClass",
     images: [{ url: "/og-image.png", width: 1730, height: 909, alt: "MyClass" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "MyClass - Quản lý dạy học",
-    description: "Quản lý lớp học dễ dàng. Mọi thứ trong tầm tay!",
+    title: "MyClass — кабинет репетитора",
+    description: "Управляйте расписанием, учениками и оплатами в одном месте.",
     images: ["/og-image.png"],
   },
 };
@@ -50,7 +50,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="vi">
+    <html lang="ru">
       <body className={inter.className}>
         <QueryProvider>
           {children}

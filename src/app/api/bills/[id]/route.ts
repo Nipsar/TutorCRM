@@ -18,7 +18,7 @@ export async function GET(_: NextRequest, { params }: { params: Promise<{ id: st
     ],
     order: [[{ model: BillSession, as: "sessions" }, "scheduledDate", "ASC"], [{ model: BillSession, as: "sessions" }, "startTime", "ASC"]],
   });
-  if (!bill) return jsonError(404, "Không tìm thấy hóa đơn");
+  if (!bill) return jsonError(404, "Счёт не найден");
   return NextResponse.json(bill);
 }
 
@@ -28,8 +28,8 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
   const { id } = await params;
 
   const bill = await findOwnedBill(user.id, id);
-  if (!bill) return jsonError(404, "Không tìm thấy hóa đơn");
-  if (bill.status === "paid") return jsonError(400, "Hóa đơn đã thanh toán không thể sửa");
+  if (!bill) return jsonError(404, "Счёт не найден");
+  if (bill.status === "paid") return jsonError(400, "Оплаченный счёт нельзя изменить");
 
   const { value, response: badBody } = await parseBody(req, billUpdateSchema);
   if (badBody) return badBody;
@@ -44,7 +44,7 @@ export async function DELETE(_: NextRequest, { params }: { params: Promise<{ id:
   const { id } = await params;
 
   const bill = await findOwnedBill(user.id, id);
-  if (!bill) return jsonError(404, "Không tìm thấy hóa đơn");
+  if (!bill) return jsonError(404, "Счёт не найден");
 
   await bill.update({ deletedAt: new Date() });
   return NextResponse.json({ ok: true });

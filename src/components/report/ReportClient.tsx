@@ -95,7 +95,7 @@ function SummaryCards({
   return (
     <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : billCountLabel ? "repeat(4,1fr)" : "repeat(3,1fr)", gap: "16px", marginBottom: "24px" }}>
       <div style={{ background: "white", border: "1px solid #F4D8DE", borderRadius: "12px", padding: "20px 22px" }}>
-        <div style={{ fontSize: "11px", fontWeight: 500, color: "#A87888", textTransform: "uppercase", letterSpacing: "0.5px", marginBottom: "10px" }}>Đã thanh toán</div>
+        <div style={{ fontSize: "11px", fontWeight: 500, color: "#A87888", textTransform: "uppercase", letterSpacing: "0.5px", marginBottom: "10px" }}>Оплачен</div>
         <div style={{ fontSize: "26px", fontWeight: 700, color: "#1a8a3c", letterSpacing: "-0.8px" }}>
           {formatMoneyVND(paid)}
         </div>
@@ -104,7 +104,7 @@ function SummaryCards({
         </div>
       </div>
       <div style={{ background: "white", border: "1px solid #F4D8DE", borderRadius: "12px", padding: "20px 22px" }}>
-        <div style={{ fontSize: "11px", fontWeight: 500, color: "#A87888", textTransform: "uppercase", letterSpacing: "0.5px", marginBottom: "10px" }}>Chưa thanh toán</div>
+        <div style={{ fontSize: "11px", fontWeight: 500, color: "#A87888", textTransform: "uppercase", letterSpacing: "0.5px", marginBottom: "10px" }}>Не оплачен</div>
         <div style={{ fontSize: "26px", fontWeight: 700, color: "#b45309", letterSpacing: "-0.8px" }}>
           {formatMoneyVND(unpaid)}
         </div>
@@ -113,7 +113,7 @@ function SummaryCards({
         </div>
       </div>
       <div style={{ background: "white", border: "1px solid #F4D8DE", borderRadius: "12px", padding: "20px 22px" }}>
-        <div style={{ fontSize: "11px", fontWeight: 500, color: "#A87888", textTransform: "uppercase", letterSpacing: "0.5px", marginBottom: "10px" }}>Tổng dự kiến</div>
+        <div style={{ fontSize: "11px", fontWeight: 500, color: "#A87888", textTransform: "uppercase", letterSpacing: "0.5px", marginBottom: "10px" }}>Всего по счетам</div>
         <div style={{ fontSize: "26px", fontWeight: 700, color: "#2C1820", letterSpacing: "-0.8px" }}>
           {formatMoneyVND(total)}
         </div>
@@ -123,7 +123,7 @@ function SummaryCards({
       </div>
       {billCountLabel ? (
         <div style={{ background: "white", border: "1px solid #F4D8DE", borderRadius: "12px", padding: "20px 22px" }}>
-          <div style={{ fontSize: "11px", fontWeight: 500, color: "#A87888", textTransform: "uppercase", letterSpacing: "0.5px", marginBottom: "10px" }}>Hóa đơn</div>
+          <div style={{ fontSize: "11px", fontWeight: 500, color: "#A87888", textTransform: "uppercase", letterSpacing: "0.5px", marginBottom: "10px" }}>Счёт</div>
           <div style={{ fontSize: "26px", fontWeight: 700, color: "#2C1820", letterSpacing: "-0.8px" }}>
             {billCountLabel}
           </div>
@@ -178,8 +178,8 @@ function ScopeToggle({
         padding: "3px",
       }}
     >
-      {btn("month", "Theo tháng")}
-      {btn("all", "Toàn bộ")}
+      {btn("month", "За месяц")}
+      {btn("all", "За всё время")}
     </div>
   );
 }
@@ -228,7 +228,7 @@ function StatusPill({ status }: { status: "paid" | "unpaid" }) {
         color: paid ? "#1a8a3c" : "#b45309",
       }}
     >
-      {paid ? "Đã thu" : "Chưa thu"}
+      {paid ? "Оплачено" : "К получению"}
     </span>
   );
 }
@@ -237,7 +237,7 @@ function BillsList({ bills, isMobile }: { bills: BillReportRow[]; isMobile: bool
   if (!bills.length) {
     return (
       <div style={{ padding: "32px", textAlign: "center", fontSize: "13px", color: "#A87888" }}>
-        Chưa có hóa đơn
+        Счетов пока нет
       </div>
     );
   }
@@ -267,7 +267,7 @@ function BillsList({ bills, isMobile }: { bills: BillReportRow[]; isMobile: bool
             </div>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
               <span style={{ fontSize: "12px", color: "#A87888" }}>
-                {b.month ? `Tháng ${b.month.slice(5)}/${b.month.slice(0, 4)}` : "Chưa gán tháng"}
+                {b.month ? `${b.month.slice(5)}.${b.month.slice(0, 4)}` : "Месяц не указан"}
               </span>
               <StatusPill status={b.status} />
             </div>
@@ -281,11 +281,11 @@ function BillsList({ bills, isMobile }: { bills: BillReportRow[]; isMobile: bool
     <table style={{ width: "100%", borderCollapse: "collapse" }}>
       <thead>
         <tr style={{ background: "#FFF8FA" }}>
-          <th style={{ padding: "9px 16px", textAlign: "left", fontSize: "11px", fontWeight: 500, color: "#A87888", textTransform: "uppercase", letterSpacing: "0.4px" }}>Học sinh</th>
-          <th style={{ padding: "9px 16px", textAlign: "left", fontSize: "11px", fontWeight: 500, color: "#A87888", textTransform: "uppercase", letterSpacing: "0.4px" }}>Môn</th>
-          <th style={{ padding: "9px 16px", textAlign: "left", fontSize: "11px", fontWeight: 500, color: "#A87888", textTransform: "uppercase", letterSpacing: "0.4px" }}>Tháng</th>
-          <th style={{ padding: "9px 16px", textAlign: "left", fontSize: "11px", fontWeight: 500, color: "#A87888", textTransform: "uppercase", letterSpacing: "0.4px" }}>Trạng thái</th>
-          <th style={{ padding: "9px 16px", textAlign: "right", fontSize: "11px", fontWeight: 500, color: "#A87888", textTransform: "uppercase", letterSpacing: "0.4px" }}>Số tiền</th>
+          <th style={{ padding: "9px 16px", textAlign: "left", fontSize: "11px", fontWeight: 500, color: "#A87888", textTransform: "uppercase", letterSpacing: "0.4px" }}>Ученик</th>
+          <th style={{ padding: "9px 16px", textAlign: "left", fontSize: "11px", fontWeight: 500, color: "#A87888", textTransform: "uppercase", letterSpacing: "0.4px" }}>Предмет</th>
+          <th style={{ padding: "9px 16px", textAlign: "left", fontSize: "11px", fontWeight: 500, color: "#A87888", textTransform: "uppercase", letterSpacing: "0.4px" }}>Месяц</th>
+          <th style={{ padding: "9px 16px", textAlign: "left", fontSize: "11px", fontWeight: 500, color: "#A87888", textTransform: "uppercase", letterSpacing: "0.4px" }}>Статус</th>
+          <th style={{ padding: "9px 16px", textAlign: "right", fontSize: "11px", fontWeight: 500, color: "#A87888", textTransform: "uppercase", letterSpacing: "0.4px" }}>Сумма</th>
         </tr>
       </thead>
       <tbody>
@@ -298,7 +298,7 @@ function BillsList({ bills, isMobile }: { bills: BillReportRow[]; isMobile: bool
             </td>
             <td style={{ padding: "12px 16px" }}><SubjectBadge subject={b.subject} /></td>
             <td style={{ padding: "12px 16px", fontSize: "13px", color: "#62666d" }}>
-              {b.month ? `${b.month.slice(5)}/${b.month.slice(0, 4)}` : "—"}
+              {b.month ? `${b.month.slice(5)}.${b.month.slice(0, 4)}` : "—"}
             </td>
             <td style={{ padding: "12px 16px" }}><StatusPill status={b.status} /></td>
             <td style={{ padding: "12px 16px", textAlign: "right", fontSize: "14px", fontWeight: 700, color: "#2C1820" }}>
@@ -332,7 +332,7 @@ function StudentsTable({
     return (
       <div style={{ padding: "12px 14px" }}>
         {!students.length ? (
-          <div style={{ padding: "32px", textAlign: "center", fontSize: "13px", color: "#A87888" }}>Không có dữ liệu</div>
+          <div style={{ padding: "32px", textAlign: "center", fontSize: "13px", color: "#A87888" }}>Нет данных</div>
         ) : (
           <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
             {students.map((s) => (
@@ -351,11 +351,11 @@ function StudentsTable({
                 </div>
                 <div style={{ display: "flex", gap: "16px" }}>
                   <div>
-                    <div style={{ fontSize: "11px", color: "#A87888" }}>Đã thu</div>
+                    <div style={{ fontSize: "11px", color: "#A87888" }}>Оплачено</div>
                     <div style={{ fontSize: "13px", fontWeight: 600, color: "#1a8a3c" }}>{formatMoneyVND(s.paid)}</div>
                   </div>
                   <div>
-                    <div style={{ fontSize: "11px", color: "#A87888" }}>Chưa thu</div>
+                    <div style={{ fontSize: "11px", color: "#A87888" }}>К получению</div>
                     <div style={{ fontSize: "13px", fontWeight: 600, color: "#b45309" }}>{formatMoneyVND(s.unpaid)}</div>
                   </div>
                 </div>
@@ -371,16 +371,16 @@ function StudentsTable({
     <table style={{ width: "100%", borderCollapse: "collapse" }}>
       <thead>
         <tr style={{ background: "#FFF8FA" }}>
-          <th style={{ padding: "9px 16px", textAlign: "left", fontSize: "11px", fontWeight: 500, color: "#A87888", textTransform: "uppercase", letterSpacing: "0.4px" }}>Học sinh</th>
-          <th style={{ padding: "9px 16px", textAlign: "left", fontSize: "11px", fontWeight: 500, color: "#A87888", textTransform: "uppercase", letterSpacing: "0.4px" }}>Môn</th>
-          <th style={{ padding: "9px 16px", textAlign: "right", fontSize: "11px", fontWeight: 500, color: "#A87888", textTransform: "uppercase", letterSpacing: "0.4px" }}>Đã thu</th>
-          <th style={{ padding: "9px 16px", textAlign: "right", fontSize: "11px", fontWeight: 500, color: "#A87888", textTransform: "uppercase", letterSpacing: "0.4px" }}>Chưa thu</th>
-          <th style={{ padding: "9px 16px", textAlign: "right", fontSize: "11px", fontWeight: 500, color: "#A87888", textTransform: "uppercase", letterSpacing: "0.4px" }}>Tổng cộng</th>
+          <th style={{ padding: "9px 16px", textAlign: "left", fontSize: "11px", fontWeight: 500, color: "#A87888", textTransform: "uppercase", letterSpacing: "0.4px" }}>Ученик</th>
+          <th style={{ padding: "9px 16px", textAlign: "left", fontSize: "11px", fontWeight: 500, color: "#A87888", textTransform: "uppercase", letterSpacing: "0.4px" }}>Предмет</th>
+          <th style={{ padding: "9px 16px", textAlign: "right", fontSize: "11px", fontWeight: 500, color: "#A87888", textTransform: "uppercase", letterSpacing: "0.4px" }}>Оплачено</th>
+          <th style={{ padding: "9px 16px", textAlign: "right", fontSize: "11px", fontWeight: 500, color: "#A87888", textTransform: "uppercase", letterSpacing: "0.4px" }}>К получению</th>
+          <th style={{ padding: "9px 16px", textAlign: "right", fontSize: "11px", fontWeight: 500, color: "#A87888", textTransform: "uppercase", letterSpacing: "0.4px" }}>Итого</th>
         </tr>
       </thead>
       <tbody>
         {!students.length ? (
-          <tr><td colSpan={5} style={{ padding: "32px", textAlign: "center", fontSize: "13px", color: "#A87888" }}>Không có dữ liệu</td></tr>
+          <tr><td colSpan={5} style={{ padding: "32px", textAlign: "center", fontSize: "13px", color: "#A87888" }}>Нет данных</td></tr>
         ) : students.map((s) => (
           <tr key={s.studentId} style={{ borderTop: "1px solid #F4D8DE" }}>
             <td style={{ padding: "12px 16px" }}>
@@ -420,7 +420,7 @@ export default function ReportClient() {
   }
 
   const [y, m] = month.split("-").map(Number);
-  const monthLabel = `Tháng ${m} ${y}`;
+  const monthLabel = `${m}.${y}`;
 
   const loading = scope === "month" ? monthly.isLoading : allTime.isLoading;
   const isError = scope === "month" ? monthly.isError : allTime.isError;
@@ -430,12 +430,12 @@ export default function ReportClient() {
     return <ReportLoadingView isMobile={isMobile} />;
   }
 
-  // Rendering "0 đ" when the request actually failed is worse than an error for
+  // Rendering "0 ₫" when the request actually failed is worse than an error for
   // a revenue report — the tutor cannot tell an empty month from a dead network.
   if (isError) {
     return (
       <div className="flex h-full items-center justify-center">
-        <QueryErrorState message="Không tải được báo cáo" onRetry={() => refetch()} />
+        <QueryErrorState message="Не удалось загрузить отчёт" onRetry={() => refetch()} />
       </div>
     );
   }
@@ -455,7 +455,7 @@ export default function ReportClient() {
       <div style={{ height: isMobile ? "auto" : "64px", minHeight: "64px", padding: isMobile ? "12px 16px" : "0 32px", display: "flex", alignItems: "center", borderBottom: "1px solid #F4D8DE", background: "rgba(255,255,255,0.92)", backdropFilter: "blur(12px)", position: "sticky", top: 0, zIndex: 10, flexShrink: 0 }}>
         <div style={{ width: "100%", display: "flex", flexDirection: isMobile ? "column" : "row", alignItems: isMobile ? "stretch" : "center", justifyContent: "space-between", gap: isMobile ? 10 : 12 }}>
           <h1 style={{ fontSize: isMobile ? "20px" : "22px", fontWeight: 600, color: "#2C1820", letterSpacing: "-0.5px", margin: 0 }}>
-            Báo cáo thu nhập
+            Отчёт о доходах
           </h1>
           <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "8px" }}>
             <ScopeToggle scope={scope} onChange={setScope} />
@@ -503,16 +503,16 @@ export default function ReportClient() {
         {scope === "month" ? (
           <div style={{ background: "white", border: "1px solid #F4D8DE", borderRadius: "12px", overflow: "hidden" }}>
             <div style={{ padding: "14px 20px", borderBottom: "1px solid #F4D8DE" }}>
-              <div style={{ fontSize: "14px", fontWeight: 600, color: "#2C1820" }}>Chi tiết theo học sinh</div>
+              <div style={{ fontSize: "14px", fontWeight: 600, color: "#2C1820" }}>По ученикам</div>
             </div>
             <StudentsTable students={report?.students ?? []} isMobile={isMobile} />
           </div>
         ) : (
           <div style={{ background: "white", border: "1px solid #F4D8DE", borderRadius: "12px", overflow: "hidden" }}>
             <div style={{ padding: "14px 20px", borderBottom: "1px solid #F4D8DE", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12 }}>
-              <div style={{ fontSize: "14px", fontWeight: 600, color: "#2C1820" }}>Tất cả hóa đơn</div>
+              <div style={{ fontSize: "14px", fontWeight: 600, color: "#2C1820" }}>Все счета</div>
               <span style={{ fontSize: "13px", color: "#A87888" }}>
-                {all?.totalBillCount ?? 0} hóa đơn
+                {all?.totalBillCount ?? 0} сч.
               </span>
             </div>
             <BillsList bills={all?.bills ?? []} isMobile={isMobile} />

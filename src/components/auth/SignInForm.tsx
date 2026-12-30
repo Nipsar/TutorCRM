@@ -20,13 +20,13 @@ export default function SignInForm({ callbackUrl = "/" }: { callbackUrl?: string
     try {
       const result = await signIn("credentials", { email, password, redirect: false });
       if (result?.error) {
-        setError("Email hoặc mật khẩu không đúng.");
+        setError("Неверная почта или пароль.");
       } else {
         router.push(callbackUrl);
         router.refresh();
       }
     } catch {
-      setError("Có lỗi xảy ra. Vui lòng thử lại.");
+      setError("Произошла ошибка. Попробуйте ещё раз.");
     } finally {
       setLoading(false);
     }
@@ -68,7 +68,7 @@ export default function SignInForm({ callbackUrl = "/" }: { callbackUrl?: string
             style={{ width: "160px", height: "auto", marginBottom: "6px" }}
           />
           <p style={{ fontSize: "13px", color: "#A87888", marginTop: "2px" }}>
-            Quản lý dạy học thông minh
+            Кабинет репетитора
           </p>
         </div>
 
@@ -76,7 +76,7 @@ export default function SignInForm({ callbackUrl = "/" }: { callbackUrl?: string
         <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "14px", marginBottom: "20px" }}>
           <div>
             <label style={{ display: "block", fontSize: "12px", fontWeight: 500, color: "#6B4858", marginBottom: "6px" }}>
-              Email / Số điện thoại
+              Электронная почта
             </label>
             <div className="relative">
               <User size={15} className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: "#A87888" }} />
@@ -95,7 +95,7 @@ export default function SignInForm({ callbackUrl = "/" }: { callbackUrl?: string
 
           <div>
             <label style={{ display: "block", fontSize: "12px", fontWeight: 500, color: "#6B4858", marginBottom: "6px" }}>
-              Mật khẩu
+              Пароль
             </label>
             <div className="relative">
               <Lock size={15} className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: "#A87888" }} />
@@ -140,19 +140,19 @@ export default function SignInForm({ callbackUrl = "/" }: { callbackUrl?: string
             }}
           >
             {loading && <Loader2 size={16} className="animate-spin" />}
-            Đăng nhập
+            Войти
           </button>
         </form>
 
         <div style={{ textAlign: "center", fontSize: "12px", color: "#A87888" }}>
-          Quên mật khẩu?{" "}
+          Забыли пароль?{" "}
           <a
             href="https://www.facebook.com/yuumiiiiiiii/"
             target="_blank"
             rel="noopener noreferrer"
             style={{ color: "#E8788A", fontWeight: 600, cursor: "pointer", textDecoration: "none" }}
           >
-            Liên hệ hỗ trợ
+            Связаться с поддержкой
           </a>
         </div>
       </div>

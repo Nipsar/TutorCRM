@@ -87,8 +87,8 @@ export function monthLabel(month: string): string {
 
 export function statusBreakdown(paid: number, unpaid: number): StatusBreakdownRow[] {
   return [
-    { status: "Đã thu", amount: paid },
-    { status: "Chưa thu", amount: unpaid },
+    { status: "Оплачено", amount: paid },
+    { status: "К получению", amount: unpaid },
   ];
 }
 

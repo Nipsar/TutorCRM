@@ -22,7 +22,7 @@ import {
 
 function fmtDate(d: string) {
   const [y, m, day] = d.split("-");
-  return `${day}/${m}/${y}`;
+  return `${day}.${m}.${y}`;
 }
 
 function pad(n: number) { return String(n).padStart(2, "0"); }
@@ -137,15 +137,15 @@ export default function BillDetailClient({ billId }: { billId: number }) {
 
   function markPaid() {
     markPaidMutation(undefined, {
-      onSuccess: () => toast.success("Đã đánh dấu thanh toán"),
-      onError: (err) => toast.error(err instanceof Error ? err.message : "Thao tác thất bại"),
+      onSuccess: () => toast.success("Оплата отмечена"),
+      onError: (err) => toast.error(err instanceof Error ? err.message : "Не удалось выполнить действие"),
     });
   }
 
   function undoPayment() {
     unpayMutation(undefined, {
-      onSuccess: () => toast.success("Đã hoàn tác thanh toán"),
-      onError: (err) => toast.error(err instanceof Error ? err.message : "Thao tác thất bại"),
+      onSuccess: () => toast.success("Отметка об оплате снята"),
+      onError: (err) => toast.error(err instanceof Error ? err.message : "Не удалось выполнить действие"),
     });
   }
 
@@ -163,43 +163,43 @@ export default function BillDetailClient({ billId }: { billId: number }) {
   function saveBillEdits() {
     const amount = Number(editAmount);
     if (isNaN(amount) || amount <= 0) {
-      toast.error("Học phí không hợp lệ");
+      toast.error("Проверьте сумму");
       return;
     }
     updateBillMutation(
       { totalAmount: amount, notes: editNotes || null },
       {
-        onSuccess: () => { toast.success("Đã lưu hóa đơn"); setIsEditing(false); },
-        onError: () => toast.error("Lưu thất bại"),
+        onSuccess: () => { toast.success("Счёт сохранён"); setIsEditing(false); },
+        onError: () => toast.error("Не удалось сохранить"),
       }
     );
   }
 
   function addNewSession() {
-    if (!newSession.scheduledDate) { toast.error("Chọn ngày học"); return; }
+    if (!newSession.scheduledDate) { toast.error("Выберите дату занятия"); return; }
     addSessionMutation(newSession, {
       onSuccess: () => {
-        toast.success("Đã thêm buổi học");
+        toast.success("Занятие добавлено");
         setNewSession({ scheduledDate: "", startTime: "07:00", endTime: "08:00" });
       },
-      onError: () => toast.error("Thêm buổi thất bại"),
+      onError: () => toast.error("Не удалось добавить занятие"),
     });
   }
 
   function removeSession(sessionId: number) {
     deleteSessionMutation(sessionId, {
-      onSuccess: () => toast.success("Đã xoá buổi học"),
-      onError: () => toast.error("Xoá thất bại"),
+      onSuccess: () => toast.success("Занятие удалено"),
+      onError: () => toast.error("Не удалось удалить"),
     });
   }
 
   function deleteBill() {
     deleteBillMutation(undefined, {
       onSuccess: () => {
-        toast.success("Đã xoá hóa đơn");
+        toast.success("Счёт удалён");
         router.push(`/students/${bill!.student.id}`);
       },
-      onError: () => toast.error("Xoá thất bại"),
+      onError: () => toast.error("Не удалось удалить"),
     });
   }
 
@@ -207,13 +207,13 @@ export default function BillDetailClient({ billId }: { billId: number }) {
     if (billError) {
       return (
         <div style={{ display: "flex", alignItems: "center", justifyContent: "center", height: "100%" }}>
-          <QueryErrorState message="Không tải được hóa đơn" onRetry={() => refetchBill()} />
+          <QueryErrorState message="Не удалось загрузить счёт" onRetry={() => refetchBill()} />
         </div>
       );
     }
     return (
       <div style={{ display: "flex", alignItems: "center", justifyContent: "center", height: "100%", color: "#A87888" }}>
-        Đang tải...
+        Загрузка…
       </div>
     );
   }
@@ -244,7 +244,7 @@ export default function BillDetailClient({ billId }: { billId: number }) {
             {!isMobile && (
               <>
                 <span style={{ color: "#D4A0B0", fontSize: 14 }}>/</span>
-                <span style={{ fontSize: 15, fontWeight: 600, color: "#2C1820" }}>Chi tiết hóa đơn</span>
+                <span style={{ fontSize: 15, fontWeight: 600, color: "#2C1820" }}>Детали счёта</span>
               </>
             )}
           </div>
@@ -259,7 +259,7 @@ export default function BillDetailClient({ billId }: { billId: number }) {
                     background: "white", color: "#A87888", fontWeight: 500, fontSize: 13, cursor: "pointer",
                   }}
                 >
-                  Huỷ
+                  Отмена
                 </button>
               ) : (
                 <button
@@ -269,7 +269,7 @@ export default function BillDetailClient({ billId }: { billId: number }) {
                     background: "white", color: "#A87888", fontWeight: 500, fontSize: 13, cursor: "pointer",
                   }}
                 >
-                  Chỉnh sửa
+                  Изменить
                 </button>
               )
             )}
@@ -285,24 +285,24 @@ export default function BillDetailClient({ billId }: { billId: number }) {
                   }}
                 >
                   <Trash2 size={13} />
-                  Xoá
+                  Удалить
                 </button>
               </AlertDialogTrigger>
               <AlertDialogContent>
                 <AlertDialogHeader>
-                  <AlertDialogTitle>Xoá hóa đơn?</AlertDialogTitle>
+                  <AlertDialogTitle>Удалить счёт?</AlertDialogTitle>
                   <AlertDialogDescription>
-                    Hóa đơn {formatMoneyVND(bill.totalAmount)} sẽ bị xoá. Hành động này không thể hoàn tác.
+                    Счёт {formatMoneyVND(bill.totalAmount)} будет удалён. Отменить это действие нельзя.
                   </AlertDialogDescription>
                 </AlertDialogHeader>
                 <AlertDialogFooter>
-                  <AlertDialogCancel>Huỷ</AlertDialogCancel>
+                  <AlertDialogCancel>Отмена</AlertDialogCancel>
                   <AlertDialogAction
                     onClick={deleteBill}
                     disabled={deleteLoading}
                     style={{ background: "#E11D48", color: "white" }}
                   >
-                    {deleteLoading ? "Đang xoá..." : "Xoá hóa đơn"}
+                    {deleteLoading ? "Удаление…" : "Удалить счёт"}
                   </AlertDialogAction>
                 </AlertDialogFooter>
               </AlertDialogContent>
@@ -324,7 +324,7 @@ export default function BillDetailClient({ billId }: { billId: number }) {
                 <div>
                   <div style={{ fontSize: 18, fontWeight: 700, color: "#2C1820", lineHeight: 1.2 }}>{bill.student.name}</div>
                   <div style={{ fontSize: 12, color: "#A87888", marginTop: 3 }}>
-                    {bill.student.subject === "english" ? "Tiếng Anh" : "Tiếng Trung"}
+                    {bill.student.subject === "english" ? "Английский" : "Китайский"}
                   </div>
                 </div>
                 <span style={{
@@ -332,14 +332,14 @@ export default function BillDetailClient({ billId }: { billId: number }) {
                   background: isPaid ? "#D1FAE5" : "#FEF3C7",
                   color: isPaid ? "#065F46" : "#92400E",
                 }}>
-                  {isPaid ? "Đã thanh toán" : "Chưa thanh toán"}
+                  {isPaid ? "Оплачен" : "Не оплачен"}
                 </span>
               </div>
 
               {/* Amount + sessions count */}
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginBottom: 10 }}>
                 <div>
-                  <div style={{ fontSize: 11, color: "#A87888", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.5px", marginBottom: 2 }}>Học phí</div>
+                  <div style={{ fontSize: 11, color: "#A87888", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.5px", marginBottom: 2 }}>Стоимость</div>
                   {isEditing ? (
                     <input
                       type="number"
@@ -356,7 +356,7 @@ export default function BillDetailClient({ billId }: { billId: number }) {
                   )}
                 </div>
                 <div style={{ textAlign: "right" }}>
-                  <div style={{ fontSize: 14, fontWeight: 600, color: "#2C1820" }}>{attended}/{totalSessions} buổi</div>
+                  <div style={{ fontSize: 14, fontWeight: 600, color: "#2C1820" }}>{attended}/{totalSessions} зан.</div>
                   <div style={{ fontSize: 12, color: "#E8788A", fontWeight: 700 }}>{pct}%</div>
                 </div>
               </div>
@@ -382,7 +382,7 @@ export default function BillDetailClient({ billId }: { billId: number }) {
                     opacity: saveLoading ? 0.7 : 1,
                   }}
                 >
-                  {saveLoading ? "Đang lưu..." : "Lưu thông tin"}
+                  {saveLoading ? "Сохранение…" : "Сохранить"}
                 </button>
               )}
 
@@ -395,21 +395,21 @@ export default function BillDetailClient({ billId }: { billId: number }) {
                       background: "#FFF8FA", border: "1px solid #F4D8DE",
                       color: "#E8788A", fontWeight: 600, fontSize: 13,
                     }}>
-                      Hoàn tác thanh toán
+                      Снять отметку об оплате
                     </button>
                   </AlertDialogTrigger>
                   <AlertDialogContent>
                     <AlertDialogHeader>
-                      <AlertDialogTitle>Hoàn tác thanh toán?</AlertDialogTitle>
+                      <AlertDialogTitle>Снять отметку об оплате?</AlertDialogTitle>
                       <AlertDialogDescription>
-                        Hóa đơn {formatMoneyVND(bill.totalAmount)} sẽ quay lại trạng thái chưa
-                        thanh toán và có thể chỉnh sửa lại.
+                        Счёт {formatMoneyVND(bill.totalAmount)} снова станет неоплаченным
+                        и доступным для редактирования.
                       </AlertDialogDescription>
                     </AlertDialogHeader>
                     <AlertDialogFooter>
-                      <AlertDialogCancel>Hủy</AlertDialogCancel>
+                      <AlertDialogCancel>Отмена</AlertDialogCancel>
                       <AlertDialogAction onClick={undoPayment} disabled={unpayLoading}>
-                        {unpayLoading ? "Đang xử lý..." : "Hoàn tác"}
+                        {unpayLoading ? "Обработка…" : "Снять отметку"}
                       </AlertDialogAction>
                     </AlertDialogFooter>
                   </AlertDialogContent>
@@ -425,28 +425,28 @@ export default function BillDetailClient({ billId }: { billId: number }) {
                       background: "linear-gradient(135deg,#E8788A,#F0A0B0)",
                       color: "white", fontWeight: 700, fontSize: 14,
                     }}>
-                      Đánh dấu đã thanh toán
+                      Отметить как оплаченный
                     </button>
                   </AlertDialogTrigger>
                   <AlertDialogContent>
                     <AlertDialogHeader>
-                      <AlertDialogTitle>Xác nhận thanh toán</AlertDialogTitle>
+                      <AlertDialogTitle>Подтвердите оплату</AlertDialogTitle>
                       <AlertDialogDescription>
-                        Đánh dấu hóa đơn {formatMoneyVND(bill.totalAmount)} là đã thanh toán?
+                        Отметить счёт {formatMoneyVND(bill.totalAmount)} как оплаченный?
                         {attended < totalSessions && (
                           <span style={{ display: "block", marginTop: 8, color: "#E8780A" }}>
-                            Lưu ý: còn {totalSessions - attended} buổi chưa điểm danh.
+                            Без отметки посещения осталось {totalSessions - attended} зан.
                           </span>
                         )}
                         <span style={{ display: "block", marginTop: 4, color: "#A87888", fontSize: 12 }}>
-                          Bạn có thể hoàn tác sau nếu đánh dấu nhầm.
+                          Позже отметку можно снять.
                         </span>
                       </AlertDialogDescription>
                     </AlertDialogHeader>
                     <AlertDialogFooter>
-                      <AlertDialogCancel>Hủy</AlertDialogCancel>
+                      <AlertDialogCancel>Отмена</AlertDialogCancel>
                       <AlertDialogAction onClick={markPaid} disabled={payLoading}>
-                        {payLoading ? "Đang xử lý..." : "Xác nhận"}
+                        {payLoading ? "Обработка…" : "Подтвердить"}
                       </AlertDialogAction>
                     </AlertDialogFooter>
                   </AlertDialogContent>
@@ -458,7 +458,7 @@ export default function BillDetailClient({ billId }: { billId: number }) {
             <div style={{ ...cardStyle, overflow: "hidden", flexShrink: 0 }}>
               <div style={{ padding: "16px 20px 12px", borderBottom: "1px solid #FDE8EC" }}>
                 <h2 style={{ fontSize: 15, fontWeight: 700, color: "#2C1820", margin: 0 }}>
-                  Danh sách buổi học
+                  Занятия
                 </h2>
               </div>
               {sorted.map((s, i) => (
@@ -507,16 +507,16 @@ export default function BillDetailClient({ billId }: { billId: number }) {
                           boxShadow: "0 8px 32px rgba(232,120,138,0.15)",
                           background: "white",
                         }}>
-                          <p style={{ fontWeight: 700, fontSize: 14, color: "#2C1820", margin: "0 0 16px" }}>Chỉnh giờ học</p>
+                          <p style={{ fontWeight: 700, fontSize: 14, color: "#2C1820", margin: "0 0 16px" }}>Изменить время</p>
                           {timeEdit?.id === s.id && (
                             <div style={{ display: "flex", gap: 20, justifyContent: "center", marginBottom: 16 }}>
-                              <TimeSpinner label="Bắt đầu" value={timeEdit.start} onChange={(v) => setTimeEdit({ ...timeEdit, start: v })} />
-                              <TimeSpinner label="Kết thúc" value={timeEdit.end} onChange={(v) => setTimeEdit({ ...timeEdit, end: v })} />
+                              <TimeSpinner label="Начало" value={timeEdit.start} onChange={(v) => setTimeEdit({ ...timeEdit, start: v })} />
+                              <TimeSpinner label="Конец" value={timeEdit.end} onChange={(v) => setTimeEdit({ ...timeEdit, end: v })} />
                             </div>
                           )}
                           <button onClick={async () => { if (!timeEdit) return; await saveSession(s.id, { startTime: timeEdit.start, endTime: timeEdit.end }); setTimeEdit(null); }}
                             style={{ width: "100%", height: 36, border: "none", borderRadius: 10, cursor: "pointer", background: "linear-gradient(135deg,#E8788A,#F0A0B0)", color: "white", fontWeight: 600, fontSize: 13 }}>
-                            Lưu
+                            Сохранить
                           </button>
                         </PopoverContent>
                       </Popover>
@@ -557,7 +557,7 @@ export default function BillDetailClient({ billId }: { billId: number }) {
                 }}>
                   <span style={{ fontSize: 13, fontWeight: 600, color: "#A87888", whiteSpace: "nowrap", display: "flex", alignItems: "center" }}>
                     <Plus size={13} style={{ marginRight: 4 }} />
-                    Thêm buổi:
+                    Новое занятие
                   </span>
                   <DatePicker
                     value={newSession.scheduledDate}
@@ -567,7 +567,7 @@ export default function BillDetailClient({ billId }: { billId: number }) {
                         padding: "5px 12px", borderRadius: 8, border: "1px solid #F4D8DE",
                         background: "white", fontSize: 13, cursor: "pointer", color: newSession.scheduledDate ? "#2C1820" : "#A87888",
                       }}>
-                        {newSession.scheduledDate ? newSession.scheduledDate : "Chọn ngày"}
+                        {newSession.scheduledDate ? newSession.scheduledDate : "Выберите дату"}
                       </span>
                     }
                   />
@@ -584,15 +584,15 @@ export default function BillDetailClient({ billId }: { billId: number }) {
                       width: 280, padding: 20, borderRadius: 18,
                       border: "1px solid #F4D8DE", boxShadow: "0 8px 32px rgba(232,120,138,0.15)", background: "white",
                     }}>
-                      <p style={{ fontWeight: 700, fontSize: 14, color: "#2C1820", margin: "0 0 16px" }}>Giờ học</p>
+                      <p style={{ fontWeight: 700, fontSize: 14, color: "#2C1820", margin: "0 0 16px" }}>Время занятия</p>
                       <div style={{ display: "flex", gap: 20, justifyContent: "center", marginBottom: 16 }}>
                         <TimeSpinner
-                          label="Bắt đầu"
+                          label="Начало"
                           value={newSession.startTime}
                           onChange={(v) => setNewSession((p) => ({ ...p, startTime: v }))}
                         />
                         <TimeSpinner
-                          label="Kết thúc"
+                          label="Конец"
                           value={newSession.endTime}
                           onChange={(v) => setNewSession((p) => ({ ...p, endTime: v }))}
                         />
@@ -609,7 +609,7 @@ export default function BillDetailClient({ billId }: { billId: number }) {
                       opacity: addingSession ? 0.7 : 1,
                     }}
                   >
-                    {addingSession ? "Đang thêm..." : "Thêm"}
+                    {addingSession ? "Добавление…" : "Добавить"}
                   </button>
                 </div>
               )}
@@ -625,11 +625,11 @@ export default function BillDetailClient({ billId }: { billId: number }) {
             <div style={{ ...cardStyle, padding: "20px 28px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
               <div style={{ display: "flex", gap: "48px" }}>
                 <div>
-                  <div style={labelStyle}>Học sinh</div>
+                  <div style={labelStyle}>Ученик</div>
                   <div style={{ fontSize: 17, fontWeight: 700, color: "#2C1820" }}>{bill.student.name}</div>
                 </div>
                 <div>
-                  <div style={labelStyle}>Học phí</div>
+                  <div style={labelStyle}>Стоимость</div>
                   {isEditing ? (
                     <input
                       type="number"
@@ -646,8 +646,8 @@ export default function BillDetailClient({ billId }: { billId: number }) {
                   )}
                 </div>
                 <div>
-                  <div style={labelStyle}>Tiến độ</div>
-                  <div style={{ fontSize: 17, fontWeight: 700, color: "#2C1820" }}>{attended}/{totalSessions} buổi đã học</div>
+                  <div style={labelStyle}>Прогресс</div>
+                  <div style={{ fontSize: 17, fontWeight: 700, color: "#2C1820" }}>{attended}/{totalSessions} зан. проведено</div>
                 </div>
               </div>
               <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
@@ -656,7 +656,7 @@ export default function BillDetailClient({ billId }: { billId: number }) {
                   background: isPaid ? "#D1FAE5" : "#FEF3C7",
                   color: isPaid ? "#065F46" : "#92400E",
                 }}>
-                  {isPaid ? "Đã thanh toán" : "Chưa thanh toán"}
+                  {isPaid ? "Оплачен" : "Не оплачен"}
                 </span>
                 {isEditing && (
                   <button
@@ -669,7 +669,7 @@ export default function BillDetailClient({ billId }: { billId: number }) {
                       opacity: saveLoading ? 0.7 : 1,
                     }}
                   >
-                    {saveLoading ? "Đang lưu..." : "Lưu"}
+                    {saveLoading ? "Сохранение…" : "Сохранить"}
                   </button>
                 )}
                 {isPaid && (
@@ -680,21 +680,21 @@ export default function BillDetailClient({ billId }: { billId: number }) {
                         background: "#FFF8FA", border: "1px solid #F4D8DE",
                         color: "#E8788A", fontWeight: 600, fontSize: 13,
                       }}>
-                        Hoàn tác thanh toán
+                        Снять отметку об оплате
                       </button>
                     </AlertDialogTrigger>
                     <AlertDialogContent>
                       <AlertDialogHeader>
-                        <AlertDialogTitle>Hoàn tác thanh toán?</AlertDialogTitle>
+                        <AlertDialogTitle>Снять отметку об оплате?</AlertDialogTitle>
                         <AlertDialogDescription>
-                          Hóa đơn {formatMoneyVND(bill.totalAmount)} sẽ quay lại trạng thái chưa
-                          thanh toán và có thể chỉnh sửa lại.
+                          Счёт {formatMoneyVND(bill.totalAmount)} снова станет неоплаченным
+                          и доступным для редактирования.
                         </AlertDialogDescription>
                       </AlertDialogHeader>
                       <AlertDialogFooter>
-                        <AlertDialogCancel>Hủy</AlertDialogCancel>
+                        <AlertDialogCancel>Отмена</AlertDialogCancel>
                         <AlertDialogAction onClick={undoPayment} disabled={unpayLoading}>
-                          {unpayLoading ? "Đang xử lý..." : "Hoàn tác"}
+                          {unpayLoading ? "Обработка…" : "Снять отметку"}
                         </AlertDialogAction>
                       </AlertDialogFooter>
                     </AlertDialogContent>
@@ -708,28 +708,28 @@ export default function BillDetailClient({ billId }: { billId: number }) {
                         background: "linear-gradient(135deg,#E8788A,#F0A0B0)",
                         color: "white", fontWeight: 600, fontSize: 13,
                       }}>
-                        Đánh dấu đã thanh toán
+                        Отметить как оплаченный
                       </button>
                     </AlertDialogTrigger>
                     <AlertDialogContent>
                       <AlertDialogHeader>
-                        <AlertDialogTitle>Xác nhận thanh toán</AlertDialogTitle>
+                        <AlertDialogTitle>Подтвердите оплату</AlertDialogTitle>
                         <AlertDialogDescription>
-                          Đánh dấu hóa đơn {formatMoneyVND(bill.totalAmount)} là đã thanh toán?
+                          Отметить счёт {formatMoneyVND(bill.totalAmount)} как оплаченный?
                           {attended < totalSessions && (
                             <span style={{ display: "block", marginTop: 8, color: "#E8780A" }}>
-                              Lưu ý: còn {totalSessions - attended} buổi chưa điểm danh.
+                              Без отметки посещения осталось {totalSessions - attended} зан.
                             </span>
                           )}
                           <span style={{ display: "block", marginTop: 4, color: "#A87888", fontSize: 12 }}>
-                            Bạn có thể hoàn tác sau nếu đánh dấu nhầm.
+                            Позже отметку можно снять.
                           </span>
                         </AlertDialogDescription>
                       </AlertDialogHeader>
                       <AlertDialogFooter>
-                        <AlertDialogCancel>Hủy</AlertDialogCancel>
+                        <AlertDialogCancel>Отмена</AlertDialogCancel>
                         <AlertDialogAction onClick={markPaid} disabled={payLoading}>
-                          {payLoading ? "Đang xử lý..." : "Xác nhận"}
+                          {payLoading ? "Обработка…" : "Подтвердить"}
                         </AlertDialogAction>
                       </AlertDialogFooter>
                     </AlertDialogContent>
@@ -742,7 +742,7 @@ export default function BillDetailClient({ billId }: { billId: number }) {
             <div style={{ ...cardStyle, padding: "20px 28px" }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
                 <span style={{ fontSize: 14, fontWeight: 500, color: "#2C1820" }}>
-                  {attended}/{totalSessions} buổi đã học
+                  {attended}/{totalSessions} зан. проведено
                 </span>
                 <span style={{ fontSize: 14, fontWeight: 700, color: "#E8788A" }}>{pct}%</span>
               </div>
@@ -758,7 +758,7 @@ export default function BillDetailClient({ billId }: { billId: number }) {
             {/* Sessions table */}
             <div style={{ ...cardStyle, padding: "20px 28px" }}>
               <h2 style={{ fontSize: 15, fontWeight: 700, color: "#2C1820", margin: "0 0 16px" }}>
-                Danh sách buổi học
+                Занятия
               </h2>
               {(
             <>
@@ -768,10 +768,10 @@ export default function BillDetailClient({ billId }: { billId: number }) {
                 padding: "6px 12px", marginBottom: 2,
               }}>
                 <span style={colHdr}>#</span>
-                <span style={colHdr}>Ngày</span>
-                <span style={colHdr}>Giờ</span>
-                <span style={{ ...colHdr, textAlign: "center" }}>Đã học</span>
-                <span style={colHdr}>Ghi chú</span>
+                <span style={colHdr}>Дата</span>
+                <span style={colHdr}>Время</span>
+                <span style={{ ...colHdr, textAlign: "center" }}>Проведено</span>
+                <span style={colHdr}>Заметки</span>
                 {isEditing && <span />}
               </div>
 
@@ -836,16 +836,16 @@ export default function BillDetailClient({ billId }: { billId: number }) {
                         boxShadow: "0 8px 32px rgba(232,120,138,0.15)",
                         background: "white",
                       }}>
-                        <p style={{ fontWeight: 700, fontSize: 14, color: "#2C1820", margin: "0 0 16px" }}>Chỉnh giờ học</p>
+                        <p style={{ fontWeight: 700, fontSize: 14, color: "#2C1820", margin: "0 0 16px" }}>Изменить время</p>
                         {timeEdit?.id === s.id && (
                           <div style={{ display: "flex", gap: 20, justifyContent: "center", marginBottom: 16 }}>
                             <TimeSpinner
-                              label="Bắt đầu"
+                              label="Начало"
                               value={timeEdit.start}
                               onChange={(v) => setTimeEdit({ ...timeEdit, start: v })}
                             />
                             <TimeSpinner
-                              label="Kết thúc"
+                              label="Конец"
                               value={timeEdit.end}
                               onChange={(v) => setTimeEdit({ ...timeEdit, end: v })}
                             />
@@ -863,7 +863,7 @@ export default function BillDetailClient({ billId }: { billId: number }) {
                             color: "white", fontWeight: 600, fontSize: 13,
                           }}
                         >
-                          Lưu
+                          Сохранить
                         </button>
                       </PopoverContent>
                     </Popover>
@@ -908,9 +908,9 @@ export default function BillDetailClient({ billId }: { billId: number }) {
                         padding: "4px 6px", borderRadius: 6,
                         transition: "background 120ms ease",
                       }}
-                      title={isPaid ? "" : "Click để chỉnh sửa"}
+                      title={isPaid ? "" : "Нажмите для изменения"}
                     >
-                      {s.notes || (isPaid ? "" : "Thêm ghi chú...")}
+                      {s.notes || (isPaid ? "" : "Добавить заметку…")}
                     </span>
                   )}
 
@@ -941,7 +941,7 @@ export default function BillDetailClient({ billId }: { billId: number }) {
                 }}>
                   <span style={{ fontSize: 13, fontWeight: 600, color: "#A87888", whiteSpace: "nowrap", display: "flex", alignItems: "center" }}>
                     <Plus size={13} style={{ marginRight: 4 }} />
-                    Thêm buổi:
+                    Новое занятие
                   </span>
                   <DatePicker
                     value={newSession.scheduledDate}
@@ -951,7 +951,7 @@ export default function BillDetailClient({ billId }: { billId: number }) {
                         padding: "5px 12px", borderRadius: 8, border: "1px solid #F4D8DE",
                         background: "white", fontSize: 13, cursor: "pointer", color: newSession.scheduledDate ? "#2C1820" : "#A87888",
                       }}>
-                        {newSession.scheduledDate ? newSession.scheduledDate : "Chọn ngày"}
+                        {newSession.scheduledDate ? newSession.scheduledDate : "Выберите дату"}
                       </span>
                     }
                   />
@@ -968,15 +968,15 @@ export default function BillDetailClient({ billId }: { billId: number }) {
                       width: 280, padding: 20, borderRadius: 18,
                       border: "1px solid #F4D8DE", boxShadow: "0 8px 32px rgba(232,120,138,0.15)", background: "white",
                     }}>
-                      <p style={{ fontWeight: 700, fontSize: 14, color: "#2C1820", margin: "0 0 16px" }}>Giờ học</p>
+                      <p style={{ fontWeight: 700, fontSize: 14, color: "#2C1820", margin: "0 0 16px" }}>Время занятия</p>
                       <div style={{ display: "flex", gap: 20, justifyContent: "center", marginBottom: 16 }}>
                         <TimeSpinner
-                          label="Bắt đầu"
+                          label="Начало"
                           value={newSession.startTime}
                           onChange={(v) => setNewSession((p) => ({ ...p, startTime: v }))}
                         />
                         <TimeSpinner
-                          label="Kết thúc"
+                          label="Конец"
                           value={newSession.endTime}
                           onChange={(v) => setNewSession((p) => ({ ...p, endTime: v }))}
                         />
@@ -993,7 +993,7 @@ export default function BillDetailClient({ billId }: { billId: number }) {
                       opacity: addingSession ? 0.7 : 1,
                     }}
                   >
-                    {addingSession ? "Đang thêm..." : "Thêm"}
+                    {addingSession ? "Добавление…" : "Добавить"}
                   </button>
                 </div>
               )}

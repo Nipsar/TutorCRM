@@ -31,7 +31,7 @@ export function ReportStatusChart({ paid, unpaid, height = 240 }: ReportStatusCh
           barY(rows, {
             x: "status",
             y: "amount",
-            fill: (d) => (d.status === "Đã thu" ? CHART_COLORS.paid : CHART_COLORS.unpaid),
+            fill: (d) => (d.status === "Оплачено" ? CHART_COLORS.paid : CHART_COLORS.unpaid),
             radius: 6,
             maxThickness: 56,
           }),
@@ -54,11 +54,11 @@ export function ReportStatusChart({ paid, unpaid, height = 240 }: ReportStatusCh
 
   return (
     <div style={chartCardStyle}>
-      <h3 style={chartTitleStyle}>Đã thu / Chưa thu</h3>
+      <h3 style={chartTitleStyle}>Оплачено и к получению</h3>
       <Chart
         definition={definition}
         height={height}
-        ariaLabel={`Đã thu ${formatMoneyVND(paid)}, chưa thu ${formatMoneyVND(unpaid)}`}
+        ariaLabel={`Оплачено ${formatMoneyVND(paid)}, к получению ${formatMoneyVND(unpaid)}`}
       />
     </div>
   );
