@@ -51,13 +51,13 @@ function pt(t: string): number {
   return h * 60 + m;
 }
 
-const DAY_NAMES = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"];
-const VN_DAY_NAMES_SHORT = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"];
+const DAY_NAMES = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"];
+const VN_DAY_NAMES_SHORT = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"];
 const DAY_VALUES = [1, 2, 3, 4, 5, 6, 0];
 
 const SUBJECT_LABEL: Record<string, string> = {
-  english: "Tiếng Anh",
-  chinese: "Tiếng Trung",
+  english: "Английский",
+  chinese: "Китайский",
 };
 const SUBJECT_STYLE: Record<string, React.CSSProperties> = {
   english: {
@@ -74,7 +74,7 @@ const SUBJECT_STYLE: Record<string, React.CSSProperties> = {
 
 function formatDayMonth(dateStr: string) {
   const [, month, day] = dateStr.split("-");
-  return `${day}/${month}`;
+  return `${day}.${month}`;
 }
 
 function CalendarLoadingView({ isMobile }: { isMobile: boolean }) {
@@ -266,9 +266,9 @@ export default function CalendarClient() {
         notes: editNotes || null,
       });
       setIsEditing(false);
-      toast.success("Đã cập nhật buổi học");
+      toast.success("Занятие обновлено");
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Có lỗi xảy ra");
+      toast.error(err instanceof Error ? err.message : "Произошла ошибка");
     }
   }
 
@@ -426,16 +426,16 @@ export default function CalendarClient() {
           <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
             {/* Date */}
             <div>
-              <div style={fieldLabel}>Ngày</div>
+              <div style={fieldLabel}>Дата</div>
               <DatePicker value={editDate} onChange={setEditDate} />
             </div>
 
             {/* Start & end time */}
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
               <div>
-                <div style={fieldLabel}>Giờ bắt đầu</div>
+                <div style={fieldLabel}>Время начала</div>
                 <TimePicker
-                  label="Giờ bắt đầu"
+                  label="Время начала"
                   value={editStart}
                   onChange={setEditStart}
                   onConfirm={() => setStartPickerOpen(false)}
@@ -448,9 +448,9 @@ export default function CalendarClient() {
                 </TimePicker>
               </div>
               <div>
-                <div style={fieldLabel}>Giờ kết thúc</div>
+                <div style={fieldLabel}>Время окончания</div>
                 <TimePicker
-                  label="Giờ kết thúc"
+                  label="Время окончания"
                   value={editEnd}
                   onChange={setEditEnd}
                   onConfirm={() => setEndPickerOpen(false)}
@@ -466,11 +466,11 @@ export default function CalendarClient() {
 
             {/* Notes */}
             <div>
-              <div style={fieldLabel}>Ghi chú</div>
+              <div style={fieldLabel}>Заметки</div>
               <Textarea
                 value={editNotes}
                 onChange={(e) => setEditNotes(e.target.value)}
-                placeholder="Nhập ghi chú..."
+                placeholder="Введите заметку…"
                 rows={3}
                 style={{ resize: "none", fontSize: 13 }}
               />
@@ -491,7 +491,7 @@ export default function CalendarClient() {
                   cursor: "pointer",
                 }}
               >
-                Hủy
+                Отмена
               </button>
               <button
                 onClick={handleSave}
@@ -509,7 +509,7 @@ export default function CalendarClient() {
                   cursor: saving ? "not-allowed" : "pointer",
                 }}
               >
-                {saving ? "Đang lưu..." : "Lưu"}
+                {saving ? "Сохранение…" : "Сохранить"}
               </button>
             </div>
           </div>
@@ -528,13 +528,13 @@ export default function CalendarClient() {
               }}
             >
               <div>
-                <div style={fieldLabel}>Ngày</div>
+                <div style={fieldLabel}>Дата</div>
                 <div style={{ fontSize: 18, fontWeight: 700, color: "#2C1820" }}>
                   {formatDayMonth(selected.scheduledDate)}
                 </div>
               </div>
               <div>
-                <div style={fieldLabel}>Giờ học</div>
+                <div style={fieldLabel}>Время занятия</div>
                 <div
                   style={{
                     fontSize: 15,
@@ -582,7 +582,7 @@ export default function CalendarClient() {
                     color: student.type === "online" ? "#3B82F6" : "#16A34A",
                   }}
                 >
-                  {student.type === "online" ? "Online" : "Offline"}
+                  {student.type === "online" ? "Онлайн" : "Очно"}
                 </span>
               </div>
               {student.type === "offline" && student.address && (
@@ -628,7 +628,7 @@ export default function CalendarClient() {
                   padding: "10px 14px",
                 }}
               >
-                <div style={{ ...fieldLabel, marginBottom: 4 }}>Ghi chú</div>
+                <div style={{ ...fieldLabel, marginBottom: 4 }}>Заметки</div>
                 <div style={{ fontSize: 13, color: "#5C3040", lineHeight: 1.5 }}>
                   {selected.notes}
                 </div>
@@ -651,7 +651,7 @@ export default function CalendarClient() {
                 textDecoration: "none",
               }}
             >
-              Xem hóa đơn
+              Открыть счёт
             </Link>
           </>
         )}
@@ -695,7 +695,7 @@ export default function CalendarClient() {
                 margin: 0,
               }}
             >
-              Lịch dạy
+              Расписание
             </h1>
             <label
               style={{
@@ -712,9 +712,9 @@ export default function CalendarClient() {
               <Switch
                 checked={showFixedSchedule}
                 onCheckedChange={setShowFixedSchedule}
-                aria-label="Hiển thị lịch dạy cố định"
+                aria-label="Показать постоянное расписание"
               />
-              <span className={isMobile ? "sr-only" : undefined}>Lịch cố định</span>
+              <span className={isMobile ? "sr-only" : undefined}>Постоянное</span>
             </label>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
@@ -731,7 +731,7 @@ export default function CalendarClient() {
                   whiteSpace: "nowrap",
                 }}
               >
-                Hàng tuần
+                По неделям
               </span>
             ) : (
               <>
@@ -851,7 +851,7 @@ export default function CalendarClient() {
                     paddingTop: "32px",
                   }}
                 >
-                  Không có lịch dạy cố định
+                  Нет постоянного расписания
                 </div>
               ) : (
                 fixedSessionsForSelectedDay.map((session) => {
@@ -877,7 +877,7 @@ export default function CalendarClient() {
                         {session.startTime} – {session.endTime}
                       </div>
                       <div style={{ fontSize: "11px", color: "#C45870", marginTop: 7, fontWeight: 600 }}>
-                        Xem và sửa tại hồ sơ học sinh →
+                        Изменить в карточке ученика →
                       </div>
                     </Link>
                   );
@@ -892,7 +892,7 @@ export default function CalendarClient() {
                   paddingTop: "32px",
                 }}
               >
-                Không có buổi dạy
+                Нет занятий
               </div>
             ) : (
               sessionsForSelectedDay.map((session) => {
@@ -938,7 +938,7 @@ export default function CalendarClient() {
                         fontWeight: 500,
                       }}
                     >
-                      {session.bill.student.type === "online" ? "🌐 Online" : "📍 Offline"}
+                      {session.bill.student.type === "online" ? "🌐 Онлайн" : "📍 Очно"}
                     </div>
                     {sessionNote && (
                       <div
@@ -955,7 +955,7 @@ export default function CalendarClient() {
                         }}
                       >
                         <span style={{ flexShrink: 0, color: "#C45870", fontWeight: 700 }}>
-                          Ghi chú
+                          Заметки
                         </span>
                         <span>{sessionNote}</span>
                       </div>
@@ -1189,12 +1189,12 @@ export default function CalendarClient() {
                               }}
                             >
                               {s.bill.student.type === "online"
-                                ? "🌐 Online"
-                                : "📍 Offline"}
+                                ? "🌐 Онлайн"
+                                : "📍 Очно"}
                             </div>
                             {sessionNote && (
                               <div
-                                aria-label={`Ghi chú: ${sessionNote}`}
+                                aria-label={`Заметки: ${sessionNote}`}
                                 style={{
                                   display: "flex",
                                   gap: "3px",
@@ -1212,7 +1212,7 @@ export default function CalendarClient() {
                                 }}
                               >
                                 <span style={{ flexShrink: 0, color: "rgba(44,24,32,0.6)" }}>
-                                  Ghi chú:
+                                  Заметки:
                                 </span>
                                 <span style={{ overflow: "hidden", textOverflow: "ellipsis" }}>
                                   {sessionNote}
@@ -1290,7 +1290,7 @@ export default function CalendarClient() {
                                   fontWeight: 500,
                                 }}
                               >
-                                {s.student.type === "online" ? "🌐 Online" : "📍 Offline"}
+                                {s.student.type === "online" ? "🌐 Онлайн" : "📍 Очно"}
                               </div>
                             </Link>
                           );
@@ -1324,7 +1324,7 @@ export default function CalendarClient() {
             }}
           >
             <span style={{ fontWeight: 700, fontSize: 16, color: "#2C1820" }}>
-              {isEditing ? "Chỉnh sửa buổi học" : "Chi tiết buổi học"}
+              {isEditing ? "Изменить занятие" : "Детали занятия"}
             </span>
             <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
               {/* A paid invoice is locked server-side; don't offer the edit affordance. */}

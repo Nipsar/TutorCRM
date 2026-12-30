@@ -130,10 +130,10 @@ export default function StudentDetailClient({
     if (!form) return;
     updateStudentMutation(form, {
       onSuccess: () => {
-        toast.success("Đã lưu thông tin");
+        toast.success("Данные сохранены");
         setIsEditing(false);
       },
-      onError: () => toast.error("Lưu thất bại"),
+      onError: () => toast.error("Не удалось сохранить"),
     });
   }
 
@@ -142,26 +142,26 @@ export default function StudentDetailClient({
     const newForm = { ...form, color: hex };
     setForm(newForm);
     updateStudentMutation(newForm, {
-      onError: () => toast.error("Không thể lưu màu"),
+      onError: () => toast.error("Не удалось сохранить цвет"),
     });
   }
 
   function deleteStudent() {
     deleteStudentMutation(undefined, {
       onSuccess: () => {
-        toast.success("Đã xóa học sinh");
+        toast.success("Ученик в архиве");
         router.push("/students");
       },
       onError: (err) =>
-        toast.error(err instanceof Error ? err.message : "Xóa học sinh thất bại"),
+        toast.error(err instanceof Error ? err.message : "Не удалось перенести ученика в архив"),
     });
   }
 
   function restoreStudent() {
     restoreStudentMutation(studentId, {
-      onSuccess: () => toast.success("Đã khôi phục học sinh"),
+      onSuccess: () => toast.success("Ученик восстановлен"),
       onError: (err) =>
-        toast.error(err instanceof Error ? err.message : "Khôi phục thất bại"),
+        toast.error(err instanceof Error ? err.message : "Не удалось восстановить"),
     });
   }
 
@@ -178,10 +178,10 @@ export default function StudentDetailClient({
       { dayOfWeek, startTime, endTime },
       {
         onSuccess: () => {
-          toast.success("Đã thêm lịch");
+          toast.success("Расписание добавлено");
           setAddPicker(null);
         },
-        onError: () => toast.error("Thêm lịch thất bại"),
+        onError: () => toast.error("Не удалось добавить расписание"),
       }
     );
   }
@@ -191,10 +191,10 @@ export default function StudentDetailClient({
       { scheduleId, startTime, endTime },
       {
         onSuccess: () => {
-          toast.success("Đã cập nhật lịch");
+          toast.success("Расписание обновлено");
           setEditPicker(null);
         },
-        onError: () => toast.error("Cập nhật lịch thất bại"),
+        onError: () => toast.error("Не удалось обновить расписание"),
       }
     );
   }
@@ -212,11 +212,11 @@ export default function StudentDetailClient({
         <div style={hdrStyle} />
         {studentError ? (
           <QueryErrorState
-            message="Không tải được thông tin học sinh"
+            message="Не удалось загрузить данные ученика"
             onRetry={() => refetchStudent()}
           />
         ) : (
-          <div style={{ padding: 32, color: "#A87888" }}>Đang tải...</div>
+          <div style={{ padding: 32, color: "#A87888" }}>Загрузка…</div>
         )}
       </div>
     );
@@ -271,7 +271,7 @@ export default function StudentDetailClient({
                 fontWeight: 500,
               }}
             >
-              <ChevronLeft size={14} /> Học sinh
+              <ChevronLeft size={14} /> Ученик
             </Link>
 {!isDeleted && (
             <Link href={`/students/${studentId}/bills/new`}>
@@ -290,7 +290,7 @@ export default function StudentDetailClient({
                   gap: 5,
                 }}
               >
-                <Plus size={14} /> Tạo hóa đơn mới
+                <Plus size={14} /> Новый счёт
               </button>
             </Link>
 )}
@@ -327,7 +327,7 @@ export default function StudentDetailClient({
                 whiteSpace: "nowrap",
               }}
             >
-              <ChevronLeft size={14} /> Học sinh
+              <ChevronLeft size={14} /> Ученик
             </Link>
             <span style={{ color: "#E0C0C8", fontSize: 16 }}>/</span>
             <span style={{ fontWeight: 700, color: "#2C1820", fontSize: 15 }}>
@@ -351,7 +351,7 @@ export default function StudentDetailClient({
                 gap: 6,
               }}
             >
-              <Plus size={14} /> Tạo hóa đơn mới
+              <Plus size={14} /> Новый счёт
             </button>
           </Link>
 )}
@@ -366,7 +366,7 @@ export default function StudentDetailClient({
             fontSize: 13, color: "#9F1239",
           }}
         >
-          <span>Học sinh này đã bị xoá. Hóa đơn và lịch sử vẫn được giữ trong báo cáo.</span>
+          <span>Ученик в архиве. Счета и история сохранены в отчётах.</span>
           <button
             onClick={restoreStudent}
             disabled={restoringStudent}
@@ -375,7 +375,7 @@ export default function StudentDetailClient({
               padding: "6px 14px", fontSize: 13, fontWeight: 600, cursor: "pointer",
             }}
           >
-            Khôi phục
+            Восстановить
           </button>
         </div>
       )}
@@ -416,7 +416,7 @@ export default function StudentDetailClient({
                 flexShrink: 0,
               }}
             >
-              Thông tin học sinh
+              Карточка ученика
             </h2>
             <div
               style={{
@@ -444,7 +444,7 @@ export default function StudentDetailClient({
                     whiteSpace: "nowrap",
                   }}
                 >
-                  <Pencil size={13} /> Chỉnh sửa
+                  <Pencil size={13} /> Изменить
                 </button>
               )}
 {!isDeleted && (
@@ -460,25 +460,25 @@ export default function StudentDetailClient({
                       whiteSpace: "nowrap",
                     }}
                   >
-                    Xóa học sinh
+                    В архив
                   </button>
                 </AlertDialogTrigger>
                 <AlertDialogContent>
                   <AlertDialogHeader>
-                    <AlertDialogTitle>Xoá học sinh {student.name}?</AlertDialogTitle>
+                    <AlertDialogTitle>В архив {student.name}?</AlertDialogTitle>
                     <AlertDialogDescription>
                       {student.bills.length > 0
-                        ? `${student.bills.length} hóa đơn và toàn bộ lịch dạy của học sinh này sẽ được ẩn khỏi lịch, danh sách và báo cáo.`
-                        : "Học sinh này sẽ được ẩn khỏi lịch, danh sách và báo cáo."}
+                        ? `${student.bills.length} сч. останутся в отчётах. Занятия исчезнут из календаря.`
+                        : "Ученик исчезнет из списка и календаря. Счета останутся в отчётах."}
                     </AlertDialogDescription>
                   </AlertDialogHeader>
                   <AlertDialogFooter>
-                    <AlertDialogCancel>Huỷ</AlertDialogCancel>
+                    <AlertDialogCancel>Отмена</AlertDialogCancel>
                     <AlertDialogAction
                       onClick={deleteStudent}
                       style={{ background: "#E11D48", color: "white" }}
                     >
-                      Xoá
+                      Удалить
                     </AlertDialogAction>
                   </AlertDialogFooter>
                 </AlertDialogContent>
@@ -497,16 +497,16 @@ export default function StudentDetailClient({
               }}
             >
               <div style={{ gridColumn: "1 / -1" }}>
-                <span style={labelStyle}>Họ và tên</span>
+                <span style={labelStyle}>Имя и фамилия</span>
                 <Input
                   value={form.name}
                   onChange={(e) => updateForm({ name: e.target.value })}
-                  placeholder="Nhập họ và tên"
+                  placeholder="Введите имя и фамилию"
                   style={inputStyle}
                 />
               </div>
               <div>
-                <span style={labelStyle}>Môn học</span>
+                <span style={labelStyle}>Предмет</span>
                 <Select
                   value={form.subject}
                   onValueChange={(v: "english" | "chinese") =>
@@ -514,16 +514,16 @@ export default function StudentDetailClient({
                   }
                 >
                   <SelectTrigger style={inputStyle}>
-                    <SelectValue placeholder="Chọn môn học" />
+                    <SelectValue placeholder="Выберите предмет" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="english">Tiếng Anh</SelectItem>
-                    <SelectItem value="chinese">Tiếng Trung</SelectItem>
+                    <SelectItem value="english">Английский</SelectItem>
+                    <SelectItem value="chinese">Китайский</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
               <div>
-                <span style={labelStyle}>Số điện thoại</span>
+                <span style={labelStyle}>Телефон</span>
                 <Input
                   value={form.phone}
                   onChange={(e) => updateForm({ phone: e.target.value })}
@@ -532,24 +532,24 @@ export default function StudentDetailClient({
                 />
               </div>
               <div>
-                <span style={labelStyle}>Địa chỉ</span>
+                <span style={labelStyle}>Адрес</span>
                 <Input
                   value={form.address}
                   onChange={(e) => updateForm({ address: e.target.value })}
-                  placeholder="Nhập địa chỉ"
+                  placeholder="Введите адрес"
                   style={inputStyle}
                 />
               </div>
               <div>
-                <span style={labelStyle}>Ngày sinh</span>
+                <span style={labelStyle}>Дата рождения</span>
                 <DatePicker
                   value={form.birthday}
                   onChange={(v) => updateForm({ birthday: v })}
-                  placeholder="Chọn ngày sinh"
+                  placeholder="Выберите дату рождения"
                 />
               </div>
               <div>
-                <span style={labelStyle}>Hình thức học</span>
+                <span style={labelStyle}>Формат занятий</span>
                 <div
                   style={{
                     display: "flex",
@@ -581,18 +581,18 @@ export default function StudentDetailClient({
                             : "none",
                       }}
                     >
-                      {t === "offline" ? "Offline" : "Online"}
+                      {t === "offline" ? "Очно" : "Онлайн"}
                     </button>
                   ))}
                 </div>
               </div>
               <div style={{ gridColumn: "1 / -1" }}>
-                <span style={labelStyle}>Ghi chú</span>
+                <span style={labelStyle}>Заметки</span>
                 <Textarea
                   value={form.notes}
                   onChange={(e) => updateForm({ notes: e.target.value })}
                   rows={2}
-                  placeholder="Ghi chú thêm..."
+                  placeholder="Дополнительные заметки…"
                   style={inputStyle}
                 />
               </div>
@@ -619,7 +619,7 @@ export default function StudentDetailClient({
                     opacity: saving ? 0.7 : 1,
                   }}
                 >
-                  {saving ? "Đang lưu..." : "Lưu thông tin"}
+                  {saving ? "Сохранение…" : "Сохранить"}
                 </button>
                 <button
                   onClick={cancelEdit}
@@ -634,7 +634,7 @@ export default function StudentDetailClient({
                     cursor: "pointer",
                   }}
                 >
-                  Hủy
+                  Отмена
                 </button>
               </div>
             </div>
@@ -648,7 +648,7 @@ export default function StudentDetailClient({
               }}
             >
               <div>
-                <span style={labelStyle}>Họ và tên</span>
+                <span style={labelStyle}>Имя и фамилия</span>
                 <div
                   style={{ fontSize: 15, fontWeight: 600, color: "#2C1820" }}
                 >
@@ -656,7 +656,7 @@ export default function StudentDetailClient({
                 </div>
               </div>
               <div>
-                <span style={labelStyle}>Môn học</span>
+                <span style={labelStyle}>Предмет</span>
                 <div
                   style={{
                     display: "flex",
@@ -678,8 +678,8 @@ export default function StudentDetailClient({
                     }}
                   >
                     {student.subject === "english"
-                      ? "Tiếng Anh"
-                      : "Tiếng Trung"}
+                      ? "Английский"
+                      : "Китайский"}
                   </span>
                   <span
                     style={{
@@ -694,25 +694,25 @@ export default function StudentDetailClient({
                       whiteSpace: "nowrap",
                     }}
                   >
-                    {student.type === "online" ? "Online" : "Offline"}
+                    {student.type === "online" ? "Онлайн" : "Очно"}
                   </span>
                 </div>
               </div>
               <div>
-                <span style={labelStyle}>Số điện thoại</span>
+                <span style={labelStyle}>Телефон</span>
                 <div style={{ fontSize: 15, color: "#2C1820" }}>
                   {student.phone || "—"}
                 </div>
               </div>
               <div>
-                <span style={labelStyle}>Địa chỉ</span>
+                <span style={labelStyle}>Адрес</span>
                 <div style={{ fontSize: 15, color: "#2C1820" }}>
                   {student.address || "—"}
                 </div>
               </div>
               {student.birthday && (
                 <div>
-                  <span style={labelStyle}>Ngày sinh</span>
+                  <span style={labelStyle}>Дата рождения</span>
                   <div style={{ fontSize: 15, color: "#2C1820" }}>
                     {formatDateVN(student.birthday)}
                   </div>
@@ -720,7 +720,7 @@ export default function StudentDetailClient({
               )}
               {student.notes && (
                 <div style={{ gridColumn: "1 / -1" }}>
-                  <span style={labelStyle}>Ghi chú</span>
+                  <span style={labelStyle}>Заметки</span>
                   <div
                     style={{
                       fontSize: 14,
@@ -743,7 +743,7 @@ export default function StudentDetailClient({
               borderTop: "1px solid #F9F0F2",
             }}
           >
-            <span style={labelStyle}>Màu trên lịch</span>
+            <span style={labelStyle}>Цвет в календаре</span>
             <div
               style={{
                 display: "flex",

@@ -1,7 +1,8 @@
 {
-  "name": "MyClass - Quản lý dạy học",
+  "lang": "ru",
+  "name": "MyClass — кабинет репетитора",
   "short_name": "MyClass",
-  "description": "Ứng dụng quản lý lớp học tư",
+  "description": "Приложение для частных преподавателей",
   "id": "/",
   "start_url": "/",
   "scope": "/",

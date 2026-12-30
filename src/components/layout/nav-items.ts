@@ -8,9 +8,9 @@ export interface NavItem {
 }
 
 export const navItems: NavItem[] = [
-  { href: "/", icon: Home, label: "Trang chủ" },
-  { href: "/students", icon: Users, label: "Học sinh" },
-  { href: "/calendar", icon: Calendar, label: "Lịch dạy" },
-  { href: "/report", icon: BarChart2, label: "Báo cáo" },
-  { href: "/settings", icon: Settings, label: "Cài đặt" },
+  { href: "/", icon: Home, label: "Главная" },
+  { href: "/students", icon: Users, label: "Ученик" },
+  { href: "/calendar", icon: Calendar, label: "Расписание" },
+  { href: "/report", icon: BarChart2, label: "Отчёты" },
+  { href: "/settings", icon: Settings, label: "Настройки" },
 ];

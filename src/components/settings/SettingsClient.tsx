@@ -81,7 +81,7 @@ export default function SettingsClient({ userEmail, userName, notificationsEnabl
   const [savingName, setSavingName] = useState(false);
 
   async function handleSaveName() {
-    if (!name.trim()) { toast.error("Tên không được để trống"); return; }
+    if (!name.trim()) { toast.error("Введите имя"); return; }
     setSavingName(true);
     try {
       const res = await fetch("/api/profile", {
@@ -89,10 +89,10 @@ export default function SettingsClient({ userEmail, userName, notificationsEnabl
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name }),
       });
-      if (!res.ok) { toast.error("Lưu thất bại"); return; }
-      toast.success("Đã cập nhật tên");
+      if (!res.ok) { toast.error("Не удалось сохранить"); return; }
+      toast.success("Имя обновлено");
     } catch {
-      toast.error("Có lỗi xảy ra");
+      toast.error("Произошла ошибка");
     } finally {
       setSavingName(false);
     }
@@ -106,7 +106,7 @@ export default function SettingsClient({ userEmail, userName, notificationsEnabl
         if (!sub) {
           // Leaving the switch on would make the UI disagree with the server.
           setEnabled(false);
-          toast.error("Trình duyệt không hỗ trợ hoặc quyền bị từ chối");
+          toast.error("Браузер не поддерживает уведомления или доступ запрещён");
           return;
         }
         await api("/api/notifications/subscribe", { method: "POST", body: sub.toJSON() });
@@ -118,9 +118,9 @@ export default function SettingsClient({ userEmail, userName, notificationsEnabl
         method: "PUT",
         body: { notificationsEnabled: enabled },
       });
-      toast.success("Đã lưu cài đặt");
+      toast.success("Настройки сохранены");
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Có lỗi xảy ra");
+      toast.error(err instanceof Error ? err.message : "Произошла ошибка");
     } finally {
       setSaving(false);
     }
@@ -130,9 +130,9 @@ export default function SettingsClient({ userEmail, userName, notificationsEnabl
     setTesting(true);
     try {
       await api("/api/notifications/test", { method: "POST" });
-      toast.success("Đã gửi thông báo thử — kiểm tra máy của bạn nhé");
+      toast.success("Проверьте тестовое уведомление на устройстве");
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Gửi thất bại");
+      toast.error(err instanceof Error ? err.message : "Не удалось отправить");
     } finally {
       setTesting(false);
     }
@@ -148,7 +148,7 @@ export default function SettingsClient({ userEmail, userName, notificationsEnabl
     <div className="flex flex-col h-full overflow-auto">
       <div style={hdrStyle}>
         <h1 style={{ fontSize: "20px", fontWeight: 600, color: "#2C1820", letterSpacing: "-0.4px", margin: 0 }}>
-          Cài đặt
+          Настройки
         </h1>
       </div>
 
@@ -157,10 +157,10 @@ export default function SettingsClient({ userEmail, userName, notificationsEnabl
         {/* Notifications */}
         <div style={cardStyle}>
           <div style={{ fontSize: "14px", fontWeight: 600, color: "#2C1820", marginBottom: "4px" }}>
-            Thông báo nhắc nhở
+            Напоминания
           </div>
           <div style={{ fontSize: "13px", color: "#A87888", marginBottom: "20px" }}>
-            Nhận nhắc nhở về lịch dạy và hóa đơn mỗi ngày
+            Ежедневные уведомления о занятиях
           </div>
 
           <div style={{
@@ -169,8 +169,8 @@ export default function SettingsClient({ userEmail, userName, notificationsEnabl
             border: "1px solid #F4D8DE", borderRadius: "8px", marginBottom: "12px",
           }}>
             <div>
-              <div style={{ fontSize: "14px", fontWeight: 500, color: "#2C1820" }}>Push notification</div>
-              <div style={{ fontSize: "12px", color: "#A87888" }}>Bật thông báo trên trình duyệt</div>
+              <div style={{ fontSize: "14px", fontWeight: 500, color: "#2C1820" }}>Уведомления браузера</div>
+              <div style={{ fontSize: "12px", color: "#A87888" }}>Включить уведомления в браузере</div>
             </div>
             <Switch checked={enabled} onCheckedChange={setEnabled} disabled={saving} />
           </div>
@@ -191,7 +191,7 @@ export default function SettingsClient({ userEmail, userName, notificationsEnabl
               opacity: saving ? 0.7 : 1,
             }}
           >
-            {saving ? "Đang lưu..." : "Lưu cài đặt"}
+            {saving ? "Сохранение…" : "Сохранить настройки"}
           </button>
 
           {/* Without this the only way to find out push is broken was to wait
@@ -213,18 +213,18 @@ export default function SettingsClient({ userEmail, userName, notificationsEnabl
               opacity: testing || !enabled ? 0.55 : 1,
             }}
           >
-            {testing ? "Đang gửi..." : "Gửi thông báo thử"}
+            {testing ? "Отправка…" : "Отправить тестовое уведомление"}
           </button>
         </div>
 
         {/* Account info */}
         <div style={cardStyle}>
           <div style={{ fontSize: "14px", fontWeight: 600, color: "#2C1820", marginBottom: "16px" }}>
-            Thông tin tài khoản
+            Профиль
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
             <div>
-              <label style={labelStyle}>Tên giáo viên</label>
+              <label style={labelStyle}>Имя преподавателя</label>
               <input
                 style={inputStyle}
                 type="text"
@@ -233,7 +233,7 @@ export default function SettingsClient({ userEmail, userName, notificationsEnabl
               />
             </div>
             <div>
-              <label style={labelStyle}>Email</label>
+              <label style={labelStyle}>Электронная почта</label>
               <input style={inputStyle} type="text" defaultValue={userEmail} readOnly />
             </div>
             <button
@@ -252,7 +252,7 @@ export default function SettingsClient({ userEmail, userName, notificationsEnabl
                 opacity: savingName ? 0.7 : 1,
               }}
             >
-              {savingName ? "Đang lưu..." : "Lưu tên"}
+              {savingName ? "Сохранение…" : "Сохранить имя"}
             </button>
           </div>
         </div>
@@ -284,7 +284,7 @@ export default function SettingsClient({ userEmail, userName, notificationsEnabl
               e.currentTarget.style.borderColor = "#F4D8DE";
             }}
           >
-            {signingOut ? "Đang đăng xuất..." : "Đăng xuất"}
+            {signingOut ? "Выход…" : "Выйти"}
           </button>
         </div>
       </div>

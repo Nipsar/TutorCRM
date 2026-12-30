@@ -43,7 +43,7 @@ export function ReportMonthlyTrendChart({
           nice: true,
           grid: true,
           axis: {
-            label: "Tổng",
+            label: "Всего",
             ticks: { format: (v) => formatChartVnd(Number(v)) },
           },
         },
@@ -54,11 +54,11 @@ export function ReportMonthlyTrendChart({
 
   return (
     <div style={chartCardStyle}>
-      <h3 style={chartTitleStyle}>Doanh thu theo tháng</h3>
+      <h3 style={chartTitleStyle}>Суммы по месяцам</h3>
       <Chart
         definition={definition}
         height={height}
-        ariaLabel="Biểu đồ tổng tiền hóa đơn theo tháng"
+        ariaLabel="Суммы счетов по месяцам"
       />
     </div>
   );

@@ -23,13 +23,13 @@ interface SessionRow {
 
 function formatDateVN(dateStr: string) {
   const [year, month, day] = dateStr.split("-");
-  return `${day}/${month}/${year}`;
+  return `${day}.${month}.${year}`;
 }
 
 function formatAmount(val: string) {
   const n = Number(val);
   if (!val || isNaN(n) || n <= 0) return null;
-  return n.toLocaleString("vi-VN") + " đ";
+  return n.toLocaleString("ru-RU") + " ₫";
 }
 
 // hdrStyle is now built dynamically inside the component (depends on isMobile)
@@ -93,11 +93,11 @@ export default function CreateBillClient({ studentId }: { studentId: number }) {
   async function submit() {
     if (!student) return;
     if (!totalAmount || Number(totalAmount) <= 0) {
-      toast.error("Nhập số tiền hóa đơn");
+      toast.error("Введите сумму счёта");
       return;
     }
     if (sessions.length === 0) {
-      toast.error("Cần ít nhất 1 buổi học");
+      toast.error("Добавьте хотя бы одно занятие");
       return;
     }
     try {
@@ -109,10 +109,10 @@ export default function CreateBillClient({ studentId }: { studentId: number }) {
         notes: notes || undefined,
         sessions,
       });
-      toast.success("Đã tạo hóa đơn");
+      toast.success("Счёт создан");
       router.push(`/bills/${id}`);
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Tạo hóa đơn thất bại");
+      toast.error(err instanceof Error ? err.message : "Не удалось создать счёт");
     }
   }
 
@@ -141,7 +141,7 @@ export default function CreateBillClient({ studentId }: { studentId: number }) {
         }}
       >
         <div style={hdrStyle} />
-        <div style={{ padding: isMobile ? 16 : 32, color: "#A87888" }}>Đang tải...</div>
+        <div style={{ padding: isMobile ? 16 : 32, color: "#A87888" }}>Загрузка…</div>
       </div>
     );
   }
@@ -180,7 +180,7 @@ export default function CreateBillClient({ studentId }: { studentId: number }) {
           </Link>
           <span style={{ color: "#E0C0C8", fontSize: 16 }}>/</span>
           <span style={{ fontWeight: 700, color: "#2C1820", fontSize: 15 }}>
-            Tạo hóa đơn mới
+            Новый счёт
           </span>
         </div>
       </div>
@@ -208,7 +208,7 @@ export default function CreateBillClient({ studentId }: { studentId: number }) {
                   marginBottom: 20,
                 }}
               >
-                Thông tin hóa đơn
+                Данные счёта
               </h2>
 
               <div
@@ -224,7 +224,7 @@ export default function CreateBillClient({ studentId }: { studentId: number }) {
                       fontWeight: 500,
                     }}
                   >
-                    Số buổi học
+                    Количество занятий
                   </label>
                   <Input
                     type="number"
@@ -248,7 +248,7 @@ export default function CreateBillClient({ studentId }: { studentId: number }) {
                       fontWeight: 500,
                     }}
                   >
-                    Tổng học phí (đ)
+                    Общая сумма (₫)
                   </label>
                   <Input
                     type="number"
@@ -278,12 +278,12 @@ export default function CreateBillClient({ studentId }: { studentId: number }) {
                       fontWeight: 500,
                     }}
                   >
-                    Ngày bắt đầu
+                    Дата начала
                   </label>
                   <DatePicker
                     value={startDate}
                     onChange={setStartDate}
-                    placeholder="Chọn ngày bắt đầu"
+                    placeholder="Выберите дату начала"
                     style={{ width: isMobile ? "100%" : undefined }}
                   />
                 </div>
@@ -297,13 +297,13 @@ export default function CreateBillClient({ studentId }: { studentId: number }) {
                       fontWeight: 500,
                     }}
                   >
-                    Ghi chú
+                    Заметки
                   </label>
                   <Textarea
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                     rows={3}
-                    placeholder="Ghi chú..."
+                    placeholder="Заметки…"
                     style={{
                       background: "#FFF8FA",
                       borderColor: "#ECC8D0",
@@ -332,7 +332,7 @@ export default function CreateBillClient({ studentId }: { studentId: number }) {
                 transition: "opacity 150ms",
               }}
             >
-              {saving ? "Đang lưu..." : "Lưu hóa đơn"}
+              {saving ? "Сохранение…" : "Сохранить счёт"}
             </button>
           </div>
 
@@ -356,13 +356,13 @@ export default function CreateBillClient({ studentId }: { studentId: number }) {
               }}
             >
               <h2 style={{ fontWeight: 700, color: "#2C1820", fontSize: 15 }}>
-                Các buổi học (tự động tạo)
+                Занятия по расписанию
               </h2>
               <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
                 <span
                   style={{ fontSize: 13, color: "#E8788A", fontWeight: 600 }}
                 >
-                  {sessions.length} buổi
+                  {sessions.length} зан.
                 </span>
                 {sessions.length > 0 && (
                   <button
@@ -387,7 +387,7 @@ export default function CreateBillClient({ studentId }: { studentId: number }) {
                       </>
                     ) : (
                       <>
-                        <Pencil size={12} /> Chỉnh sửa
+                        <Pencil size={12} /> Изменить
                       </>
                     )}
                   </button>
@@ -405,8 +405,8 @@ export default function CreateBillClient({ studentId }: { studentId: number }) {
                 }}
               >
                 {student.schedules.length === 0
-                  ? "Học sinh chưa có lịch học"
-                  : "Nhập số buổi và ngày bắt đầu để tạo tự động"}
+                  ? "Расписание ученика ещё не задано"
+                  : "Укажите количество занятий и дату начала"}
               </p>
             ) : isMobile ? (
               /* ── Mobile: card list per session ── */
@@ -424,7 +424,7 @@ export default function CreateBillClient({ studentId }: { studentId: number }) {
                       <>
                         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
                           <span style={{ fontSize: 12, fontWeight: 700, color: "#E8788A", letterSpacing: "0.04em" }}>
-                            BUỔI {i + 1}
+                            ЗАНЯТИЕ {i + 1}
                           </span>
                           <button
                             onClick={() => removeSession(i)}
@@ -436,12 +436,12 @@ export default function CreateBillClient({ studentId }: { studentId: number }) {
                         <DatePicker
                           value={s.scheduledDate}
                           onChange={(v) => updateSession(i, "scheduledDate", v)}
-                          placeholder="Chọn ngày"
+                          placeholder="Выберите дату"
                           style={{ width: "100%", height: 42, marginBottom: 8 }}
                         />
                         <div style={{ display: "flex", gap: 8 }}>
                           <TimePicker
-                            label="Bắt đầu"
+                            label="Начало"
                             value={s.startTime}
                             onChange={(v) => updateSession(i, "startTime", v)}
                             onConfirm={() => setOpenPicker(null)}
@@ -459,7 +459,7 @@ export default function CreateBillClient({ studentId }: { studentId: number }) {
                           </TimePicker>
                           <span style={{ display: "flex", alignItems: "center", color: "#C4A0A8", fontSize: 14, flexShrink: 0 }}>→</span>
                           <TimePicker
-                            label="Kết thúc"
+                            label="Конец"
                             value={s.endTime}
                             onChange={(v) => updateSession(i, "endTime", v)}
                             onConfirm={() => setOpenPicker(null)}
@@ -501,7 +501,7 @@ export default function CreateBillClient({ studentId }: { studentId: number }) {
                       width: "calc(100% - 40px)", justifyContent: "center",
                     }}
                   >
-                    <Plus size={14} /> Thêm buổi
+                    <Plus size={14} /> Добавить занятие
                   </button>
                 )}
               </>
@@ -518,9 +518,9 @@ export default function CreateBillClient({ studentId }: { studentId: number }) {
                   <thead>
                     <tr style={{ background: "#FFF0F3" }}>
                       <th style={{ textAlign: "left", padding: "12px 0 12px 24px", fontSize: 11, fontWeight: 700, color: "#E8788A", letterSpacing: "0.06em", width: 48 }}>#</th>
-                      <th style={{ textAlign: "left", padding: "12px 0", fontSize: 11, fontWeight: 700, color: "#E8788A", letterSpacing: "0.06em" }}>NGÀY</th>
-                      <th style={{ textAlign: "left", padding: "12px 0", fontSize: 11, fontWeight: 700, color: "#E8788A", letterSpacing: "0.06em" }}>BẮT ĐẦU</th>
-                      <th style={{ textAlign: "left", padding: "12px 24px 12px 0", fontSize: 11, fontWeight: 700, color: "#E8788A", letterSpacing: "0.06em" }}>KẾT THÚC</th>
+                      <th style={{ textAlign: "left", padding: "12px 0", fontSize: 11, fontWeight: 700, color: "#E8788A", letterSpacing: "0.06em" }}>ДАТА</th>
+                      <th style={{ textAlign: "left", padding: "12px 0", fontSize: 11, fontWeight: 700, color: "#E8788A", letterSpacing: "0.06em" }}>НАЧАЛО</th>
+                      <th style={{ textAlign: "left", padding: "12px 24px 12px 0", fontSize: 11, fontWeight: 700, color: "#E8788A", letterSpacing: "0.06em" }}>КОНЕЦ</th>
                       {isEditing && <th style={{ width: 48, padding: "12px 24px 12px 0" }} />}
                     </tr>
                   </thead>
@@ -531,15 +531,15 @@ export default function CreateBillClient({ studentId }: { studentId: number }) {
                         {isEditing ? (
                           <>
                             <td style={{ padding: "8px 16px 8px 0" }}>
-                              <DatePicker value={s.scheduledDate} onChange={(v) => updateSession(i, "scheduledDate", v)} placeholder="Chọn ngày" style={{ height: 44, fontSize: 13 }} />
+                              <DatePicker value={s.scheduledDate} onChange={(v) => updateSession(i, "scheduledDate", v)} placeholder="Выберите дату" style={{ height: 44, fontSize: 13 }} />
                             </td>
                             <td style={{ padding: "8px 16px 8px 0" }}>
-                              <TimePicker label="Bắt đầu" value={s.startTime} onChange={(v) => updateSession(i, "startTime", v)} onConfirm={() => setOpenPicker(null)} open={openPicker === `${i}-start`} onOpenChange={(o) => setOpenPicker(o ? `${i}-start` : null)}>
+                              <TimePicker label="Начало" value={s.startTime} onChange={(v) => updateSession(i, "startTime", v)} onConfirm={() => setOpenPicker(null)} open={openPicker === `${i}-start`} onOpenChange={(o) => setOpenPicker(o ? `${i}-start` : null)}>
                                 <button type="button" style={{ height: 44, padding: "0 12px", minWidth: 80, background: "#FFF8FA", border: "1px solid #ECC8D0", borderRadius: 10, fontSize: 13, color: "#2C1820", cursor: "pointer", textAlign: "left" }}>{s.startTime}</button>
                               </TimePicker>
                             </td>
                             <td style={{ padding: "8px 24px 8px 0" }}>
-                              <TimePicker label="Kết thúc" value={s.endTime} onChange={(v) => updateSession(i, "endTime", v)} onConfirm={() => setOpenPicker(null)} open={openPicker === `${i}-end`} onOpenChange={(o) => setOpenPicker(o ? `${i}-end` : null)}>
+                              <TimePicker label="Конец" value={s.endTime} onChange={(v) => updateSession(i, "endTime", v)} onConfirm={() => setOpenPicker(null)} open={openPicker === `${i}-end`} onOpenChange={(o) => setOpenPicker(o ? `${i}-end` : null)}>
                                 <button type="button" style={{ height: 44, padding: "0 12px", minWidth: 80, background: "#FFF8FA", border: "1px solid #ECC8D0", borderRadius: 10, fontSize: 13, color: "#2C1820", cursor: "pointer", textAlign: "left" }}>{s.endTime}</button>
                               </TimePicker>
                             </td>
@@ -570,7 +570,7 @@ export default function CreateBillClient({ studentId }: { studentId: number }) {
                       width: "calc(100% - 48px)", justifyContent: "center",
                     }}
                   >
-                    <Plus size={14} /> Thêm buổi
+                    <Plus size={14} /> Добавить занятие
                   </button>
                 )}
               </>

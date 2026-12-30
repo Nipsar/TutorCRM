@@ -5,8 +5,8 @@ interface SubjectBadgeProps {
 }
 
 const SUBJECT_LABELS = {
-  english: "Tiếng Anh",
-  chinese: "Tiếng Trung",
+  english: "Английский",
+  chinese: "Китайский",
 };
 
 export function SubjectBadge({ subject }: SubjectBadgeProps) {

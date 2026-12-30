@@ -8,7 +8,7 @@ export default function GlobalError({
   reset: () => void;
 }) {
   return (
-    <html lang="vi">
+    <html lang="ru">
       <body
         style={{
           margin: 0,
@@ -26,10 +26,10 @@ export default function GlobalError({
       >
         <div style={{ fontSize: 44 }}>😿</div>
         <h1 style={{ fontSize: 20, fontWeight: 600, color: "#2C1820", margin: 0 }}>
-          Ứng dụng gặp sự cố
+          Ошибка приложения
         </h1>
         <p style={{ fontSize: 14, color: "#A87888", margin: 0, maxWidth: 380 }}>
-          MyClass không khởi động được trang này. Thử tải lại giúp mình nha.
+          Не удалось открыть страницу MyClass. Обновите её.
         </p>
         <button
           onClick={reset}
@@ -44,10 +44,10 @@ export default function GlobalError({
             cursor: "pointer",
           }}
         >
-          Tải lại
+          Обновить
         </button>
         {error.digest && (
-          <code style={{ fontSize: 11, color: "#C4909A" }}>Mã lỗi: {error.digest}</code>
+          <code style={{ fontSize: 11, color: "#C4909A" }}>Код ошибки: {error.digest}</code>
         )}
       </body>
     </html>

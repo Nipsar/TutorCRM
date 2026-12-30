@@ -87,8 +87,8 @@ export function monthLabel(month: string): string {
 
 export function statusBreakdown(paid: number, unpaid: number): StatusBreakdownRow[] {
   return [
-    { status: "Đã thu", amount: paid },
-    { status: "Chưa thu", amount: unpaid },
+    { status: "Оплачено", amount: paid },
+    { status: "К получению", amount: unpaid },
   ];
 }
 
@@ -116,10 +116,12 @@ export function computeMonthlyReport(bills: ReportBillInput[], month: string): M
 
   for (const bill of bills) {
     if (!bill.student) continue;
-    if (billMonth(bill) !== month) continue;
+    const inMonth = billMonth(bill) === month;
+    const attended = bill.sessions.filter(
+      (s) => s.isAttended && s.scheduledDate.slice(0, 7) === month
+    ).length;
+    if (!inMonth && !attended) continue;
 
-    totalBillCount += 1;
-    const amount = Number(bill.totalAmount);
     const student = bill.student;
 
     let row = byStudent.get(student.id);
@@ -128,11 +130,11 @@ export function computeMonthlyReport(bills: ReportBillInput[], month: string): M
       byStudent.set(student.id, row);
     }
 
-    // Only sessions taught inside the reported month count as taught sessions.
-    row.sessionsCount += bill.sessions.filter(
-      (s) => s.isAttended && s.scheduledDate.slice(0, 7) === month
-    ).length;
+    row.sessionsCount += attended;
+    if (!inMonth) continue;
 
+    totalBillCount += 1;
+    const amount = Number(bill.totalAmount);
     if (bill.status === "paid") {
       paid += amount;
       row.paid += amount;

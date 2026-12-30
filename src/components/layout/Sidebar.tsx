@@ -50,12 +50,12 @@ export default function Sidebar({ user }: SidebarProps) {
           <Image src="/logo-myclass.webp" alt="MyClass" width={36} height={36} className="rounded-lg shrink-0" />
           <div className="flex flex-col min-w-0 flex-1">
             <span className="text-sm font-semibold text-[#2C1820] leading-tight truncate">MyClass</span>
-            <span className="text-[11px] text-[#A87888] leading-tight truncate">Quản lý dạy học</span>
+            <span className="text-[11px] text-[#A87888] leading-tight truncate">Кабинет репетитора</span>
           </div>
           <button
             onClick={toggle}
             className="w-7 h-7 rounded-lg flex items-center justify-center text-[#A87888] hover:bg-primary/10 transition-colors shrink-0"
-            title="Thu gọn"
+            title="Свернуть"
           >
             <ChevronLeft size={16} />
           </button>
@@ -63,7 +63,7 @@ export default function Sidebar({ user }: SidebarProps) {
       ) : (
         <button
           onClick={toggle}
-          title="Mở rộng"
+          title="Развернуть"
           className="h-16 w-full flex items-center justify-center border-b border-border shrink-0 transition-colors hover:bg-[rgba(232,120,138,0.06)]"
         >
           <Image src="/logo-myclass.webp" alt="MyClass" width={36} height={36} className="rounded-lg shrink-0" />
@@ -103,7 +103,7 @@ export default function Sidebar({ user }: SidebarProps) {
           <button
             onClick={toggle}
             className="w-full py-3 flex items-center justify-center text-[#A87888] hover:bg-primary/10 transition-colors border-b border-border"
-            title="Mở rộng"
+            title="Развернуть"
           >
             <ChevronRight size={16} />
           </button>
@@ -122,15 +122,15 @@ export default function Sidebar({ user }: SidebarProps) {
             <>
               <div className="flex flex-col min-w-0 flex-1">
                 <span className="text-[13px] font-medium text-[#2C1820] truncate leading-tight">
-                  {user.name ?? user.email ?? "Người dùng"}
+                  {user.name ?? user.email ?? "Пользователь"}
                 </span>
-                <span className="text-[11px] text-[#A87888] leading-tight">Giáo viên</span>
+                <span className="text-[11px] text-[#A87888] leading-tight">Преподаватель</span>
               </div>
               <button
                 onClick={signOut}
                 disabled={signingOut}
                 className="w-7 h-7 rounded-lg flex items-center justify-center text-[#A87888] hover:bg-red-50 hover:text-red-400 transition-colors shrink-0 disabled:opacity-50"
-                title="Đăng xuất"
+                title="Выйти"
               >
                 <LogOut size={15} />
               </button>
@@ -142,7 +142,7 @@ export default function Sidebar({ user }: SidebarProps) {
             onClick={signOut}
             disabled={signingOut}
             className="w-full py-2.5 flex items-center justify-center text-[#A87888] hover:bg-red-50 hover:text-red-400 transition-colors border-t border-border disabled:opacity-50"
-            title="Đăng xuất"
+            title="Выйти"
           >
             <LogOut size={15} />
           </button>

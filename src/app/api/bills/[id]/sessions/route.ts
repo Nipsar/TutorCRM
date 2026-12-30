@@ -12,7 +12,7 @@ export async function GET(_: NextRequest, { params }: { params: Promise<{ id: st
   const { id } = await params;
 
   const bill = await findOwnedBill(user.id, id);
-  if (!bill) return jsonError(404, "Không tìm thấy hóa đơn");
+  if (!bill) return jsonError(404, "Счёт не найден");
 
   const sessions = await BillSession.findAll({
     where: { billId: bill.id },
@@ -27,8 +27,8 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
   const { id } = await params;
 
   const bill = await findOwnedBill(user.id, id);
-  if (!bill) return jsonError(404, "Không tìm thấy hóa đơn");
-  if (bill.status === "paid") return jsonError(400, "Hóa đơn đã thanh toán không thể sửa");
+  if (!bill) return jsonError(404, "Счёт не найден");
+  if (bill.status === "paid") return jsonError(400, "Оплаченный счёт нельзя изменить");
 
   const { value, response: badBody } = await parseBody(req, sessionCreateSchema);
   if (badBody) return badBody;

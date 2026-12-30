@@ -16,9 +16,9 @@ function getTodayLabel() {
 
 function getGreeting() {
   const h = hourVN();
-  if (h < 12) return "Chào buổi sáng!";
-  if (h < 18) return "Chào buổi chiều!";
-  return "Chào buổi tối!";
+  if (h < 12) return "Доброе утро!";
+  if (h < 18) return "Добрый день!";
+  return "Добрый вечер!";
 }
 
 const cardStyle: React.CSSProperties = {
@@ -135,12 +135,12 @@ export default function DashboardContent() {
     return <DashboardLoadingView isMobile={isMobile} />;
   }
 
-  // Showing 0 students / 0 đ on a failed fetch reads as "you have no data".
+  // Showing 0 students / 0 ₫ on a failed fetch reads as "you have no data".
   if (hasError) {
     return (
       <div className="flex h-full items-center justify-center">
         <QueryErrorState
-          message="Không tải được dữ liệu tổng quan"
+          message="Не удалось загрузить обзор"
           onRetry={() => {
             r1();
             r2();
@@ -177,10 +177,10 @@ export default function DashboardContent() {
               <div style={{ width: "34px", height: "34px", background: "#FFE8EC", borderRadius: "8px", display: "flex", alignItems: "center", justifyContent: "center" }}>
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#C45870" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
               </div>
-              <span style={{ fontSize: "11px", fontWeight: 500, color: "#A87888", textTransform: "uppercase", letterSpacing: "0.5px" }}>Học sinh đang học</span>
+              <span style={{ fontSize: "11px", fontWeight: 500, color: "#A87888", textTransform: "uppercase", letterSpacing: "0.5px" }}>Активные ученики</span>
             </div>
             <div style={{ fontSize: "38px", fontWeight: 700, color: "#C45870", letterSpacing: "-1.5px", lineHeight: 1 }}>{loading ? "—" : activeStudents}</div>
-            <div style={{ fontSize: "12px", color: "#A87888", marginTop: "5px" }}>học sinh hoạt động</div>
+            <div style={{ fontSize: "12px", color: "#A87888", marginTop: "5px" }}>учатся сейчас</div>
           </div>
           {/* Total bills */}
           <div style={cardStyle}>
@@ -188,10 +188,10 @@ export default function DashboardContent() {
               <div style={{ width: "34px", height: "34px", background: "#E0EEFF", borderRadius: "8px", display: "flex", alignItems: "center", justifyContent: "center" }}>
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2E64C8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/><line x1="5" y1="15" x2="9" y2="15"/></svg>
               </div>
-              <span style={{ fontSize: "11px", fontWeight: 500, color: "#A87888", textTransform: "uppercase", letterSpacing: "0.5px" }}>Tổng hóa đơn</span>
+              <span style={{ fontSize: "11px", fontWeight: 500, color: "#A87888", textTransform: "uppercase", letterSpacing: "0.5px" }}>Всего счетов</span>
             </div>
             <div style={{ fontSize: "38px", fontWeight: 700, color: "#2E64C8", letterSpacing: "-1.5px", lineHeight: 1 }}>{totalBills}</div>
-            <div style={{ fontSize: "12px", color: "#A87888", marginTop: "5px" }}>tất cả hóa đơn</div>
+            <div style={{ fontSize: "12px", color: "#A87888", marginTop: "5px" }}>за месяц</div>
           </div>
           {/* Bills */}
           <div style={cardStyle}>
@@ -199,10 +199,10 @@ export default function DashboardContent() {
               <div style={{ width: "34px", height: "34px", background: "#FFF3CC", borderRadius: "8px", display: "flex", alignItems: "center", justifyContent: "center" }}>
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#9A5A00" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
               </div>
-              <span style={{ fontSize: "11px", fontWeight: 500, color: "#A87888", textTransform: "uppercase", letterSpacing: "0.5px" }}>Hóa đơn chưa thu</span>
+              <span style={{ fontSize: "11px", fontWeight: 500, color: "#A87888", textTransform: "uppercase", letterSpacing: "0.5px" }}>Не оплачено</span>
             </div>
             <div style={{ fontSize: "38px", fontWeight: 700, color: "#b45309", letterSpacing: "-1.5px", lineHeight: 1 }}>{loading ? "—" : unpaidBills}</div>
-            <div style={{ fontSize: "12px", color: "#A87888", marginTop: "5px" }}>hóa đơn chưa thanh toán</div>
+            <div style={{ fontSize: "12px", color: "#A87888", marginTop: "5px" }}>счетов без оплаты</div>
           </div>
           {/* Money */}
           <div style={cardStyle}>
@@ -210,10 +210,10 @@ export default function DashboardContent() {
               <div style={{ width: "34px", height: "34px", background: "#D6F5E3", borderRadius: "8px", display: "flex", alignItems: "center", justifyContent: "center" }}>
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1A7A40" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
               </div>
-              <span style={{ fontSize: "11px", fontWeight: 500, color: "#A87888", textTransform: "uppercase", letterSpacing: "0.5px" }}>Tổng chưa thu</span>
+              <span style={{ fontSize: "11px", fontWeight: 500, color: "#A87888", textTransform: "uppercase", letterSpacing: "0.5px" }}>К получению</span>
             </div>
             <div style={{ fontSize: "28px", fontWeight: 700, color: "#1a8a3c", letterSpacing: "-0.8px", lineHeight: 1 }}>{loading ? "—" : formatMoneyVND(unpaidTotal)}</div>
-            <div style={{ fontSize: "12px", color: "#A87888", marginTop: "5px" }}>tổng tiền còn lại</div>
+            <div style={{ fontSize: "12px", color: "#A87888", marginTop: "5px" }}>остаток по счетам</div>
           </div>
         </div>
 
@@ -222,13 +222,13 @@ export default function DashboardContent() {
           {/* Today's schedule */}
           <div style={{ background: "white", border: "1px solid #F4D8DE", borderRadius: "12px", overflow: "hidden" }}>
             <div style={{ padding: "15px 20px", borderBottom: "1px solid #F4D8DE", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-              <div style={{ fontSize: "14px", fontWeight: 600, color: "#2C1820" }}>Lịch dạy hôm nay</div>
-              <Link href="/calendar" style={{ fontSize: "12px", color: "#E8788A", fontWeight: 500, textDecoration: "none" }}>Xem lịch →</Link>
+              <div style={{ fontSize: "14px", fontWeight: 600, color: "#2C1820" }}>Занятия сегодня</div>
+              <Link href="/calendar" style={{ fontSize: "12px", color: "#E8788A", fontWeight: 500, textDecoration: "none" }}>К расписанию →</Link>
             </div>
             {loading ? (
-              <div style={{ padding: "20px", fontSize: "13px", color: "#A87888" }}>Đang tải...</div>
+              <div style={{ padding: "20px", fontSize: "13px", color: "#A87888" }}>Загрузка…</div>
             ) : !todaySessions.length ? (
-              <div style={{ padding: "20px", fontSize: "13px", color: "#A87888" }}>Không có buổi dạy hôm nay</div>
+              <div style={{ padding: "20px", fontSize: "13px", color: "#A87888" }}>Сегодня нет занятий</div>
             ) : todaySessions.map((s) => (
               <div key={s.id} style={{ padding: "13px 20px", borderBottom: "1px solid #F4D8DE", display: "flex", alignItems: "center", gap: "14px" }}>
                 <div style={{ width: "68px", flexShrink: 0 }}>
@@ -245,14 +245,14 @@ export default function DashboardContent() {
 
           {/* Quick access */}
           <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
-            <div style={{ fontSize: "11px", fontWeight: 500, color: "#A87888", textTransform: "uppercase", letterSpacing: "0.5px" }}>Truy cập nhanh</div>
+            <div style={{ fontSize: "11px", fontWeight: 500, color: "#A87888", textTransform: "uppercase", letterSpacing: "0.5px" }}>Быстрый доступ</div>
             <Link href="/students" style={{ background: "white", border: "1px solid #F4D8DE", borderRadius: "12px", padding: "14px 18px", display: "flex", alignItems: "center", gap: "12px", textDecoration: "none" }}>
               <div style={{ width: "36px", height: "36px", background: "#E0EEFF", borderRadius: "8px", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2E64C8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
               </div>
               <div style={{ flex: 1 }}>
-                <div style={{ fontSize: "13px", fontWeight: 500, color: "#2C1820" }}>Danh sách học sinh</div>
-                <div style={{ fontSize: "11px", color: "#A87888" }}>Quản lý {loading ? "..." : activeStudents} học sinh</div>
+                <div style={{ fontSize: "13px", fontWeight: 500, color: "#2C1820" }}>Список учеников</div>
+                <div style={{ fontSize: "11px", color: "#A87888" }}>Всего: {loading ? "..." : activeStudents} уч.</div>
               </div>
               {chevron}
             </Link>
@@ -261,8 +261,8 @@ export default function DashboardContent() {
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1A7A40" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
               </div>
               <div style={{ flex: 1 }}>
-                <div style={{ fontSize: "13px", fontWeight: 500, color: "#2C1820" }}>Lịch dạy tuần này</div>
-                <div style={{ fontSize: "11px", color: "#A87888" }}>{loading ? "..." : weekSessionCount} buổi học tuần này</div>
+                <div style={{ fontSize: "13px", fontWeight: 500, color: "#2C1820" }}>Расписание недели</div>
+                <div style={{ fontSize: "11px", color: "#A87888" }}>{loading ? "..." : weekSessionCount} зан. на неделе</div>
               </div>
               {chevron}
             </Link>
@@ -271,8 +271,8 @@ export default function DashboardContent() {
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C2354A" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>
               </div>
               <div style={{ flex: 1 }}>
-                <div style={{ fontSize: "13px", fontWeight: 500, color: "#2C1820" }}>Báo cáo thu nhập</div>
-                <div style={{ fontSize: "11px", color: "#A87888" }}>Xem doanh thu tháng {new Date().getMonth() + 1}</div>
+                <div style={{ fontSize: "13px", fontWeight: 500, color: "#2C1820" }}>Отчёт о доходах</div>
+                <div style={{ fontSize: "11px", color: "#A87888" }}>Суммы за месяц {new Date().getMonth() + 1}</div>
               </div>
               {chevron}
             </Link>

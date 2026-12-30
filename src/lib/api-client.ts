@@ -33,7 +33,7 @@ async function readError(res: Response): Promise<string> {
   } catch {
     // Not JSON — fall through to the generic message.
   }
-  if (res.status === 401) return "Phiên đăng nhập đã hết hạn";
-  if (res.status === 404) return "Không tìm thấy dữ liệu";
-  return "Không kết nối được máy chủ";
+  if (res.status === 401) return "Сеанс завершён. Войдите снова.";
+  if (res.status === 404) return "Данные не найдены";
+  return "Нет связи с сервером";
 }

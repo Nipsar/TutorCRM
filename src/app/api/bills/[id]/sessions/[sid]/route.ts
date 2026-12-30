@@ -15,10 +15,10 @@ export async function PUT(
   const { id, sid } = await params;
 
   const bill = await findOwnedBill(user.id, id);
-  if (!bill) return jsonError(404, "Không tìm thấy hóa đơn");
+  if (!bill) return jsonError(404, "Счёт не найден");
 
   const session = await BillSession.findOne({ where: { id: Number(sid), billId: bill.id } });
-  if (!session) return jsonError(404, "Không tìm thấy buổi học");
+  if (!session) return jsonError(404, "Занятие не найдено");
 
   const { value, response: badBody } = await parseBody(req, sessionUpdateSchema);
   if (badBody) return badBody;
@@ -28,10 +28,13 @@ export async function PUT(
   if (bill.status === "paid") {
     const reschedules = ["scheduledDate", "startTime", "endTime"] as const;
     if (reschedules.some((k) => value[k] !== undefined)) {
-      return jsonError(400, "Hóa đơn đã thanh toán không thể đổi lịch buổi học");
+      return jsonError(400, "Нельзя перенести занятие в оплаченном счёте");
     }
   }
 
+  if ((value.startTime ?? session.startTime) >= (value.endTime ?? session.endTime)) {
+    return jsonError(400, "Окончание занятия должно быть позже начала");
+  }
   await session.update(value);
   return NextResponse.json(session);
 }
@@ -45,11 +48,11 @@ export async function DELETE(
   const { id, sid } = await params;
 
   const bill = await findOwnedBill(user.id, id);
-  if (!bill) return jsonError(404, "Không tìm thấy hóa đơn");
-  if (bill.status === "paid") return jsonError(400, "Hóa đơn đã thanh toán không thể sửa");
+  if (!bill) return jsonError(404, "Счёт не найден");
+  if (bill.status === "paid") return jsonError(400, "Оплаченный счёт нельзя изменить");
 
   const session = await BillSession.findOne({ where: { id: Number(sid), billId: bill.id } });
-  if (!session) return jsonError(404, "Không tìm thấy buổi học");
+  if (!session) return jsonError(404, "Занятие не найдено");
 
   const t = await sequelize.transaction();
   try {

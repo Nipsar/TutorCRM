@@ -79,6 +79,8 @@ export function useUpdateSession(billId: number) {
     onSettled: () => {
       qc.invalidateQueries({ queryKey: keys.bills.detail(billId) })
       qc.invalidateQueries({ queryKey: ['calendar'], exact: false })
+      qc.invalidateQueries({ queryKey: ['report'] })
+      qc.invalidateQueries({ queryKey: keys.students.all() })
     },
   })
 }
@@ -142,6 +144,7 @@ export function useAddSession(billId: number, studentId: number) {
       qc.invalidateQueries({ queryKey: keys.bills.detail(billId) })
       qc.invalidateQueries({ queryKey: keys.students.detail(studentId) })
       qc.invalidateQueries({ queryKey: ['calendar'], exact: false })
+      qc.invalidateQueries({ queryKey: ['report'] })
     },
   })
 }
@@ -154,6 +157,7 @@ export function useDeleteSession(billId: number, studentId: number) {
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: keys.bills.detail(billId) })
       qc.invalidateQueries({ queryKey: ['calendar'], exact: false })
+      qc.invalidateQueries({ queryKey: ['report'] })
       qc.invalidateQueries({ queryKey: keys.students.detail(studentId) })
     },
   })

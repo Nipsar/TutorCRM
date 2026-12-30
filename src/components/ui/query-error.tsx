@@ -1,12 +1,12 @@
 "use client";
 
 /**
- * Shown when a query fails. Without it the detail pages sat on "Đang tải..."
+ * Shown when a query fails. Without it the detail pages sat on "Загрузка…"
  * forever and the lists rendered their empty state — for a money-tracking app,
- * a network failure that looks like "0 đ" is worse than an error message.
+ * a network failure that looks like "0 ₫" is worse than an error message.
  */
 export function QueryErrorState({
-  message = "Không tải được dữ liệu",
+  message = "Не удалось загрузить данные",
   onRetry,
   compact = false,
 }: {
@@ -29,7 +29,7 @@ export function QueryErrorState({
       <div style={{ fontSize: compact ? 26 : 34 }}>😿</div>
       <div style={{ fontSize: 14, fontWeight: 500, color: "#2C1820" }}>{message}</div>
       <div style={{ fontSize: 12.5, color: "#A87888", maxWidth: 320 }}>
-        Kiểm tra kết nối mạng rồi thử lại nhé.
+        Проверьте соединение и повторите попытку.
       </div>
       {onRetry && (
         <button
@@ -46,7 +46,7 @@ export function QueryErrorState({
             cursor: "pointer",
           }}
         >
-          Thử lại
+          Повторить
         </button>
       )}
     </div>

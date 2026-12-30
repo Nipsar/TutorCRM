@@ -52,7 +52,7 @@ export async function GET(req: NextRequest) {
 
   const scope = req.nextUrl.searchParams.get("scope");
   if (scope !== null && scope !== "all") {
-    return jsonError(400, "Phạm vi không hợp lệ");
+    return jsonError(400, "Неверный период");
   }
 
   if (scope === "all") {
@@ -66,10 +66,10 @@ export async function GET(req: NextRequest) {
   }
 
   const monthParam = req.nextUrl.searchParams.get("month") ?? todayVN().slice(0, 7);
-  if (!/^\d{4}-\d{2}$/.test(monthParam)) return jsonError(400, "Tháng không hợp lệ");
+  if (!/^\d{4}-\d{2}$/.test(monthParam)) return jsonError(400, "Неверный месяц");
 
   const [year, month] = monthParam.split("-").map(Number);
-  if (month < 1 || month > 12) return jsonError(400, "Tháng không hợp lệ");
+  if (month < 1 || month > 12) return jsonError(400, "Неверный месяц");
   const monthStart = `${year}-${String(month).padStart(2, "0")}-01`;
   const lastDay = new Date(Date.UTC(year, month, 0)).getUTCDate();
   const monthEnd = `${year}-${String(month).padStart(2, "0")}-${lastDay}`;

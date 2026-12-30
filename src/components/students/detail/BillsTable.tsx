@@ -17,8 +17,8 @@ function DeleteBillButton({ billId, studentId }: { billId: number; studentId: nu
   const { mutate: deleteBill, isPending } = useDeleteBill(billId, studentId);
   function handleDelete() {
     deleteBill(undefined, {
-      onSuccess: () => toast.success("Đã xoá hóa đơn"),
-      onError: () => toast.error("Xoá thất bại"),
+      onSuccess: () => toast.success("Счёт удалён"),
+      onError: () => toast.error("Не удалось удалить"),
     });
   }
   return (
@@ -38,19 +38,19 @@ function DeleteBillButton({ billId, studentId }: { billId: number; studentId: nu
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Xoá hóa đơn?</AlertDialogTitle>
+          <AlertDialogTitle>Удалить счёт?</AlertDialogTitle>
           <AlertDialogDescription>
-            Hóa đơn này sẽ bị xoá vĩnh viễn. Hành động không thể hoàn tác.
+            Счёт будет удалён. Отменить это действие нельзя.
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Huỷ</AlertDialogCancel>
+          <AlertDialogCancel>Отмена</AlertDialogCancel>
           <AlertDialogAction
             onClick={handleDelete}
             disabled={isPending}
             style={{ background: "#E11D48", color: "white" }}
           >
-            {isPending ? "Đang xoá..." : "Xoá"}
+            {isPending ? "Удаление…" : "Удалить"}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
@@ -86,15 +86,15 @@ export function BillsTable({ bills, studentId, isMobile }: BillsTableProps) {
         <h2
           style={{ fontWeight: 700, fontSize: 16, color: "#2C1820", margin: 0 }}
         >
-          Lịch sử hóa đơn
+          История счетов
         </h2>
         <span style={{ fontSize: 13, color: "#A87888" }}>
-          {bills.length} hóa đơn
+          {bills.length} сч.
         </span>
       </div>
 
       {bills.length === 0 ? (
-        <p style={{ color: "#C4A0A8", fontSize: 14 }}>Chưa có hóa đơn</p>
+        <p style={{ color: "#C4A0A8", fontSize: 14 }}>Счетов пока нет</p>
       ) : isMobile ? (
         /* ── Mobile: card list ── */
         <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
@@ -137,7 +137,7 @@ export function BillsTable({ bills, studentId, isMobile }: BillsTableProps) {
                       color: isPaid ? "#16A34A" : "#A16207",
                     }}
                   >
-                    {isPaid ? "Đã thu" : "Chưa thanh toán"}
+                    {isPaid ? "Оплачено" : "Не оплачен"}
                   </span>
                   <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                     <span style={{ fontSize: 13, color: "#6B7280" }}>
@@ -176,7 +176,7 @@ export function BillsTable({ bills, studentId, isMobile }: BillsTableProps) {
                       />
                     </div>
                     <span style={{ fontSize: 12, color: "#6B7280" }}>
-                      {attended}/{b.sessionCount} buổi
+                      {attended}/{b.sessionCount} зан.
                     </span>
                   </div>
                   <span
@@ -194,7 +194,7 @@ export function BillsTable({ bills, studentId, isMobile }: BillsTableProps) {
         <table style={{ width: "100%", borderCollapse: "collapse" }}>
           <thead>
             <tr>
-              {["NGÀY BẮT ĐẦU", "TIẾN ĐỘ", "SỐ TIỀN", "TRẠNG THÁI", "THAO TÁC"].map(
+              {["ДАТА НАЧАЛА", "ПРОГРЕСС", "СУММА", "СТАТУС", "ДЕЙСТВИЯ"].map(
                 (col) => (
                   <th
                     key={col}
@@ -264,7 +264,7 @@ export function BillsTable({ bills, studentId, isMobile }: BillsTableProps) {
                           whiteSpace: "nowrap",
                         }}
                       >
-                        {attended}/{b.sessionCount} buổi
+                        {attended}/{b.sessionCount} зан.
                       </span>
                     </div>
                   </td>
@@ -289,7 +289,7 @@ export function BillsTable({ bills, studentId, isMobile }: BillsTableProps) {
                         color: isPaid ? "#16A34A" : "#A16207",
                       }}
                     >
-                      {isPaid ? "Đã thu" : "Chưa thanh toán"}
+                      {isPaid ? "Оплачено" : "Не оплачен"}
                     </span>
                   </td>
                   <td style={{ padding: "14px 0" }}>

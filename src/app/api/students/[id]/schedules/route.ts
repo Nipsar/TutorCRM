@@ -12,7 +12,7 @@ export async function GET(_: NextRequest, { params }: { params: Promise<{ id: st
   const { id } = await params;
 
   const student = await findOwnedStudent(user.id, id);
-  if (!student) return jsonError(404, "Không tìm thấy học sinh");
+  if (!student) return jsonError(404, "Ученик не найден");
 
   const schedules = await StudentSchedule.findAll({ where: { studentId: student.id } });
   return NextResponse.json(schedules);
@@ -24,7 +24,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
   const { id } = await params;
 
   const student = await findOwnedStudent(user.id, id);
-  if (!student) return jsonError(404, "Không tìm thấy học sinh");
+  if (!student) return jsonError(404, "Ученик не найден");
 
   const { value, response: badBody } = await parseBody(req, scheduleSchema);
   if (badBody) return badBody;
@@ -39,7 +39,7 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
   const { id } = await params;
 
   const student = await findOwnedStudent(user.id, id);
-  if (!student) return jsonError(404, "Không tìm thấy học sinh");
+  if (!student) return jsonError(404, "Ученик не найден");
 
   const { value, response: badBody } = await parseBody(req, scheduleUpdateSchema);
   if (badBody) return badBody;
@@ -47,7 +47,7 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
   const schedule = await StudentSchedule.findOne({
     where: { id: value.scheduleId, studentId: student.id },
   });
-  if (!schedule) return jsonError(404, "Không tìm thấy lịch học");
+  if (!schedule) return jsonError(404, "Расписание не найдено");
 
   await schedule.update({ startTime: value.startTime, endTime: value.endTime });
   return NextResponse.json(schedule);
@@ -59,7 +59,7 @@ export async function DELETE(req: NextRequest, { params }: { params: Promise<{ i
   const { id } = await params;
 
   const student = await findOwnedStudent(user.id, id);
-  if (!student) return jsonError(404, "Không tìm thấy học sinh");
+  if (!student) return jsonError(404, "Ученик не найден");
 
   const { value, response: badBody } = await parseBody(req, scheduleDeleteSchema);
   if (badBody) return badBody;

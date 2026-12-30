@@ -82,6 +82,6 @@ describe("formatMoneyVND", () => {
   });
 
   it("appends the currency suffix", () => {
-    expect(formatMoneyVND(1000)).toMatch(/đ$/);
+    expect(formatMoneyVND(1000)).toMatch(/₫$/);
   });
 });

@@ -50,6 +50,8 @@ describe("computeMonthlyReport", () => {
     // The old code added the full amount to both months, inflating revenue.
     expect(august.total).toBe(0);
     expect(august.totalBillCount).toBe(0);
+    expect(july.students[0].sessionsCount).toBe(1);
+    expect(august.students[0]).toMatchObject({ sessionsCount: 1, total: 0 });
   });
 
   it("splits paid and unpaid totals", () => {
@@ -97,7 +99,7 @@ describe("computeMonthlyReport", () => {
   });
 
   it("keeps students separate", () => {
-    const other = { id: 2, name: "Bình", subject: "chinese" };
+    const other = { id: 2, name: "Борис", subject: "chinese" };
     const report = computeMonthlyReport(
       [bill({ id: 1 }), bill({ id: 2, student: other, totalAmount: 700000 })],
       "2026-07"
@@ -127,8 +129,8 @@ describe("monthLabel", () => {
 describe("statusBreakdown", () => {
   it("returns paid and unpaid rows for charts", () => {
     expect(statusBreakdown(500000, 300000)).toEqual([
-      { status: "Đã thu", amount: 500000 },
-      { status: "Chưa thu", amount: 300000 },
+      { status: "Оплачено", amount: 500000 },
+      { status: "К получению", amount: 300000 },
     ]);
   });
 });
@@ -222,7 +224,7 @@ describe("computeAllTimeReport", () => {
   });
 
   it("aggregates students all-time and counts all attended sessions", () => {
-    const other = { id: 2, name: "Bình", subject: "chinese" };
+    const other = { id: 2, name: "Борис", subject: "chinese" };
     const report = computeAllTimeReport([
       bill({
         id: 1,
@@ -254,7 +256,7 @@ describe("computeAllTimeReport", () => {
 });
 
 describe("soft-deleted students", () => {
-  const gone = { id: 2, name: "Bình", subject: "chinese", deleted: true };
+  const gone = { id: 2, name: "Борис", subject: "chinese", deleted: true };
 
   it("keeps their invoices in all-time totals and flags the rows", () => {
     const r = computeAllTimeReport([

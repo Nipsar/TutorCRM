@@ -16,20 +16,20 @@ export function formatChartVnd(value: number): string {
   if (!Number.isFinite(value)) return "0";
   const abs = Math.abs(value);
   if (abs >= 1_000_000_000) {
-    return `${trimNum(value / 1_000_000_000)}tỷ`;
+    return `${trimNum(value / 1_000_000_000)} млрд`;
   }
   if (abs >= 1_000_000) {
-    return `${trimNum(value / 1_000_000)}tr`;
+    return `${trimNum(value / 1_000_000)} млн`;
   }
   if (abs >= 1_000) {
-    return `${trimNum(value / 1_000)}k`;
+    return `${trimNum(value / 1_000)} тыс.`;
   }
   return String(Math.round(value));
 }
 
 function trimNum(n: number): string {
   const rounded = Math.round(n * 10) / 10;
-  return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
+  return Number.isInteger(rounded) ? String(rounded) : rounded.toLocaleString("ru-RU");
 }
 
 export const chartCardStyle: CSSProperties = {

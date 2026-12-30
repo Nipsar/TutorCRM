@@ -27,16 +27,16 @@ async function remindForUser(userId: number, today: string): Promise<number> {
 
   const body =
     sessions.length === 0
-      ? "Hôm nay bé iu không có lịch dạy, cố gắng nghỉ ngơi cho một ngày thật đã nha 🌸"
+      ? "Сегодня занятий нет. Хорошего отдыха!"
       : sessions.length === 1
-      ? "Bạn có 1 buổi dạy hôm nay"
-      : `Bạn có ${sessions.length} buổi dạy hôm nay`;
+      ? "Сегодня одно занятие"
+      : `Занятий сегодня: ${sessions.length} `;
 
   try {
     await sendPush(user.pushSubscription as PushSubscription, {
-      title: "MyClass — Nhắc lịch dạy",
+      title: "MyClass — расписание на сегодня",
       body,
-      url: "/bills",
+      url: "/calendar",
     });
     console.log(`[reminders] user=${userId} ${today}: push sent (${sessions.length} sessions)`);
   } catch (err) {

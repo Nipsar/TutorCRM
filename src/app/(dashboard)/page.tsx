@@ -3,7 +3,7 @@ import { auth } from "../../../auth";
 import { redirect } from "next/navigation";
 import DashboardContent from "@/components/dashboard/DashboardContent";
 
-export const metadata: Metadata = { title: "Tổng quan | MyClass" };
+export const metadata: Metadata = { title: "Обзор | MyClass" };
 
 export const dynamic = "force-dynamic";
 

@@ -34,7 +34,7 @@ export function VersionWatcher({ buildId: current }: { buildId: string }) {
         sessionStorage.setItem(RELOADED_FOR, buildId);
         window.location.reload();
       } catch {
-        // Offline or mid-deploy: try again on the next trigger.
+        // Очно or mid-deploy: try again on the next trigger.
       } finally {
         checking = false;
       }
